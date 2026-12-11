@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rutina diaria de cuerpo</title>
+<meta name="claude:search" content="App personal de hábito diario: una sesión guiada de 10 o 15 minutos con voz, temporizador y círculo de respiración para ejercicios de respiración nasal, lengua, mandíbula, orejas, cuello y postura. Empieza con un test de nueve preguntas que elige el foco y sigue un plan de seis semanas que va subiendo. Incluye dos sesiones cortas para el día, una de calma y un chequeo de lengua, mandíbula y postura. Lleva la racha de días, la constancia de 30 días y un registro semanal de cuatro notas con su evolución. Pensada para el móvil, en verde pino sobre gris liquen. También: rutina miofuncional, rutina de postura, entrenador de respiración.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* Idea: una columna de móvil; el círculo que respira es el único gesto fuerte, todo lo demás calla. */
+:root{
+  --fondo:#E9EEE8; --panel:#F7F9F4; --tinta:#13261F; --tinta-suave:#56675E; --linea:#CBD4CA;
+  --acento:#17624F; --sobre-acento:#F4FAF5; --marca:#B97A06; --bien:#2E7D4F; --aviso:#9A4F08;
+  --display:"Bricolage Grotesque","Avenir Next Condensed","Segoe UI",system-ui,sans-serif;
+  --cuerpo:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --fondo:#0E1915; --panel:#16241E; --tinta:#E6EDE5; --tinta-suave:#98A89E; --linea:#2B3D34;
+    --acento:#63C7A8; --sobre-acento:#0B1A14; --marca:#EDB740; --bien:#6FCF97; --aviso:#F0A050;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --fondo:#0E1915; --panel:#16241E; --tinta:#E6EDE5; --tinta-suave:#98A89E; --linea:#2B3D34;
+  --acento:#63C7A8; --sobre-acento:#0B1A14; --marca:#EDB740; --bien:#6FCF97; --aviso:#F0A050;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--cuerpo);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+[hidden]{display:none !important}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100%;padding:16px 20px 32px;display:flex;flex-direction:column;gap:20px}
+nav{display:flex;gap:6px;border-bottom:1px solid var(--linea);padding-bottom:10px}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--tinta-suave);font-weight:600;font-size:15px;padding:10px 4px;border-radius:10px}
+nav a[aria-current="page"]{color:var(--tinta);background:var(--panel);box-shadow:inset 0 0 0 1px var(--linea)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:30px;font-weight:700;line-height:1.05}
+h2{font-size:19px;font-weight:650}
+.suave{color:var(--tinta-suave)}
+.pequeno{font-size:14px}
+.vista{display:flex;flex-direction:column;gap:20px}
+.cabecera{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pildora{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;padding:5px 10px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.pildora.bien{color:var(--bien)} .pildora.pendiente{color:var(--aviso)}
+.pildora::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+
+/* Botón de inicio: el círculo que respira */
+.inicio{display:flex;justify-content:center;padding:14px 0 6px}
+.circulo-inicio{width:214px;height:214px;border-radius:50%;border:none;background:var(--acento);color:var(--sobre-acento);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+.circulo-inicio::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--acento);opacity:.35;animation:respira 10s linear infinite}
+.circulo-inicio b{font-family:var(--display);font-size:34px;font-weight:750;letter-spacing:-0.02em;line-height:1}
+.circulo-inicio span{font-size:16px;font-weight:600;opacity:.9}
+@keyframes respira{0%{transform:scale(.94)}40%{transform:scale(1.06)}100%{transform:scale(.94)}}
+
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.minis .btn{text-align:left;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.minis .btn span{font-size:13px;font-weight:500;color:var(--tinta-suave)}
+.cifras{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.cifra{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:12px 12px 10px}
+.cifra b{display:block;font-family:var(--display);font-size:32px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
+.cifra span{font-size:13px;color:var(--tinta-suave)}
+.cifra.racha b{color:var(--marca)}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dia{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--tinta-suave);font-weight:600}
+.dia i{width:100%;max-width:38px;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--linea);display:block}
+.dia.hecho i{background:var(--marca);border-color:var(--marca)}
+.dia.hoy{color:var(--tinta)} .dia.hoy i{border-color:var(--tinta)} .dia.hoy.hecho i{border-color:var(--marca)}
+.nota{font-size:14px;padding:10px 12px;border-radius:12px;border:1px solid var(--linea);background:var(--panel)}
+.nota a{color:var(--acento);font-weight:650}
+.nota.alerta{border-color:var(--aviso);color:var(--aviso)}
+.bloques{display:flex;flex-direction:column;border-top:1px solid var(--linea)}
+.bloque{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.bloque b{font-weight:650} .bloque em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--tinta-suave);font-weight:600}
+.bloque p{grid-column:1/-1;margin:0;font-size:14px;color:var(--tinta-suave)}
+
+/* Sesión */
+#vista-sesion{flex:1;gap:16px}
+.s-arriba{display:flex;justify-content:space-between;font-size:14px;font-weight:650;color:var(--tinta-suave);text-transform:uppercase;letter-spacing:.06em}
+.barra{height:6px;border-radius:3px;background:var(--linea);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--marca);border-radius:3px}
+#s-nombre{font-size:34px;font-weight:750;line-height:1.02}
+#s-texto{font-size:18px;margin:0;max-width:34ch}
+.s-centro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:230px}
+#s-tiempo{font-family:var(--display);font-size:92px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-0.03em}
+.s-respira{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center}
+.s-respira i{position:absolute;inset:0;border-radius:50%;background:var(--acento);opacity:.9;transform:scale(.6);transition:transform .25s linear}
+.s-respira div{position:relative;color:var(--sobre-acento);text-align:center;font-family:var(--display)}
+.s-respira b{display:block;font-size:26px;font-weight:700} .s-respira span{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+#s-resto{font-size:15px;color:var(--tinta-suave);font-variant-numeric:tabular-nums;font-weight:600}
+.controles{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px}
+.btn{border:1.5px solid var(--linea);background:var(--panel);border-radius:14px;padding:15px 10px;font-weight:650;min-height:54px}
+.btn.principal{background:var(--acento);color:var(--sobre-acento);border-color:var(--acento)}
+.btn.plano{background:transparent;border-color:transparent;color:var(--tinta-suave);min-height:44px;padding:8px}
+.fila{display:flex;gap:10px;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--linea);background:var(--panel);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600}
+.chip[aria-pressed="true"]{border-color:var(--aviso);color:var(--aviso)}
+
+/* Registro y ajustes */
+.campo{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linea)}
+.campo label{font-weight:650}
+.campo output{font-family:var(--display);font-size:24px;font-weight:750;font-variant-numeric:tabular-nums}
+.campo small{grid-column:1/-1;color:var(--tinta-suave);font-size:13px}
+.campo input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--acento);height:34px;margin:0}
+.evo{display:grid;grid-template-columns:1fr 124px 3.2em 3.4em;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.evo b{font-variant-numeric:tabular-nums;text-align:right;font-family:var(--display);font-size:20px}
+.evo em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right;font-weight:650;font-size:14px;color:var(--tinta-suave)}
+.evo em.sube{color:var(--bien)} .evo em.baja{color:var(--aviso)}
+.evo svg{width:124px;height:34px;display:block}
+.ajuste{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--linea)}
+.ajuste label,.ajuste span.t{font-weight:650}
+.ajuste input[type=time],.ajuste select{font:inherit;color:var(--tinta);background:var(--panel);border:1.5px solid var(--linea);border-radius:10px;padding:9px 10px}
+.ajuste input[type=checkbox]{width:26px;height:26px;accent-color:var(--acento)}
+.texto p{margin:0 0 10px;max-width:60ch}
+.preg{border:0;margin:0;padding:14px 0;border-bottom:1px solid var(--linea);min-width:0}
+.preg legend{font-weight:650;padding:0;margin-bottom:10px}
+.opc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opc label{position:relative;display:block}
+.opc input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.opc span{display:block;text-align:center;padding:12px 6px;border:1.5px solid var(--linea);border-radius:12px;background:var(--panel);font-weight:600}
+.opc input:checked+span{background:var(--acento);border-color:var(--acento);color:var(--sobre-acento)}
+.opc input:focus-visible+span{outline:3px solid var(--marca);outline-offset:2px}
+.btn.enlace{text-align:center;text-decoration:none;color:var(--tinta);display:block}
+.bloque .pildora{font-size:12px;padding:3px 9px;align-self:center}
+@media (max-width:360px){#s-tiempo{font-size:76px}.circulo-inicio{width:190px;height:190px}.evo{grid-template-columns:1fr 96px 2.6em 3em}.evo svg{width:96px}}
+@media (prefers-reduced-motion:reduce){.circulo-inicio::before{animation:none}.s-respira i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav id="nav" aria-label="Secciones">
+    <a href="#hoy" data-vista="hoy">Hoy</a>
+    <a href="#registro" data-vista="registro">Registro</a>
+    <a href="#ajustes" data-vista="ajustes">Ajustes</a>
+  </nav>
+
+  <section class="vista" id="vista-hoy">
+    <div class="cabecera">
+      <div><h1>Rutina diaria</h1><div class="suave" id="hoy-fecha"></div></div>
+      <span class="pildora pendiente" id="hoy-estado">Pendiente hoy</span>
+    </div>
+    <div class="inicio">
+      <button class="circulo-inicio" id="btn-empezar" type="button"><b>Empezar</b><span id="empezar-min">10 min</span></button>
+    </div>
+    <div class="minis">
+      <button class="btn" id="btn-calma" type="button"><b>Calma rápida</b><span>2 min de exhalación larga</span></button>
+      <button class="btn" id="btn-chequeo" type="button"><b>Chequeo</b><span>1 min: lengua, mandíbula y postura</span></button>
+    </div>
+    <div class="cifras">
+      <div class="cifra racha"><b id="c-racha">0</b><span>días seguidos</span></div>
+      <div class="cifra"><b id="c-min">0</b><span>minutos en total</span></div>
+      <div class="cifra"><b id="c-const">0%</b><span>constancia, 30 días</span></div>
+    </div>
+    <div class="semana" id="semana" aria-label="Días hechos esta semana"></div>
+    <div class="nota" id="nota-alarma"></div>
+    <div class="nota" id="nota-registro" hidden>Falta el registro de esta semana, son 30 segundos. <a href="#registro">Hacerlo ahora</a></div>
+    <div class="nota" id="nota-test" hidden>Haz el test inicial, es un minuto y ajusta el plan a ti. <a href="#test">Hacer el test</a></div>
+    <div class="nota alerta" id="nota-datos" hidden></div>
+    <div>
+      <h2>La sesión de hoy</h2>
+      <div class="bloques" id="bloques"></div>
+    </div>
+    <div>
+      <h2>Tu plan de 6 semanas</h2>
+      <div class="bloques" id="plan"></div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-test" hidden>
+    <div><h1>Test inicial</h1><p class="suave" style="margin:6px 0 0">Nueve preguntas, un minuto. Decide en qué zona pone más trabajo tu plan.</p></div>
+    <form id="form-test">
+      <div id="test-preguntas"></div>
+      <button class="btn principal" id="btn-test" type="submit" style="width:100%;margin-top:16px">Ver mi plan</button>
+    </form>
+    <div class="nota" id="test-resultado" role="status" hidden></div>
+    <a class="btn enlace" href="#hoy">Volver a Hoy</a>
+  </section>
+
+  <section class="vista" id="vista-sesion" hidden>
+    <div class="s-arriba"><span id="s-bloque"></span><span id="s-cuenta"></span></div>
+    <div class="barra" aria-hidden="true"><i id="s-barra"></i></div>
+    <h1 id="s-nombre"></h1>
+    <p id="s-texto"></p>
+    <div class="s-centro">
+      <div id="s-tiempo" role="timer" aria-live="off">0:00</div>
+      <div class="s-respira" id="s-respira" hidden><i id="s-circulo"></i><div><b id="s-fase">Inhala</b><span id="s-fase-seg">4</span></div></div>
+      <div id="s-resto"></div>
+    </div>
+    <div class="controles">
+      <button class="btn" id="btn-atras" type="button">Anterior</button>
+      <button class="btn principal" id="btn-pausa" type="button">Pausa</button>
+      <button class="btn" id="btn-saltar" type="button">Saltar</button>
+    </div>
+    <div class="fila">
+      <button class="btn plano" id="btn-repetir" type="button">Repetir la voz</button>
+      <button class="btn plano" id="btn-salir" type="button">Terminar ya</button>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-fin" hidden>
+    <div><h1 id="fin-titulo">Hecho</h1><p class="suave" id="fin-detalle" style="margin:6px 0 0"></p></div>
+    <div class="cifras">
+      <div class="cifra racha"><b id="fin-racha">0</b><span>días seguidos</span></div>
+      <div class="cifra"><b id="fin-min">0</b><span>minutos hoy</span></div>
+      <div class="cifra"><b id="fin-sem">0/7</b><span>esta semana</span></div>
+    </div>
+    <div>
+      <h2>¿Algo te ha resultado incómodo?</h2>
+      <p class="suave pequeno" style="margin:4px 0 10px">Tócalo y se tendrá en cuenta al ajustar la rutina. Si no, pulsa Listo.</p>
+      <div class="chips" id="fin-chips"></div>
+    </div>
+    <button class="btn principal" id="btn-listo" type="button">Listo</button>
+  </section>
+
+  <section class="vista" id="vista-registro" hidden>
+    <div><h1>Registro semanal</h1><div class="suave" id="reg-semana"></div></div>
+    <form id="form-registro">
+      <div id="reg-campos"></div>
+      <button class="btn principal" id="btn-registro" type="submit" style="width:100%;margin-top:16px">Guardar el registro de esta semana</button>
+      <p class="suave pequeno" id="reg-estado" style="margin:8px 0 0" role="status"></p>
+    </form>
+    <div>
+      <h2>Evolución</h2>
+      <p class="suave pequeno" style="margin:4px 0 6px">De 0 a 10, cuanto más alto mejor. La última cifra y el cambio desde la primera semana.</p>
+      <div id="reg-evo"></div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-ajustes" hidden>
+    <h1>Ajustes</h1>
+    <div>
+      <div class="ajuste"><label for="aj-hora">Hora de la alarma</label><input type="time" id="aj-hora" value="07:30"></div>
+      <div class="ajuste"><label for="aj-dur">Duración de la sesión</label>
+        <select id="aj-dur"><option value="10">10 minutos</option><option value="15">15 minutos (desde la semana 7)</option></select></div>
+      <div class="ajuste"><label for="aj-voz">Voz que lee cada ejercicio</label><input type="checkbox" id="aj-voz" checked></div>
+      <div class="ajuste"><label for="aj-foco">Foco del plan</label>
+        <select id="aj-foco"><option value="">Sin foco</option><option value="papada">Papada y cuello</option><option value="lengua">Lengua y garganta</option><option value="mandibula">Mandíbula</option><option value="respiracion">Respiración</option><option value="postura">Postura y cuello</option></select></div>
+      <div class="ajuste"><span class="t">Test inicial</span><a href="#test" style="color:var(--acento);font-weight:650">Hacerlo o repetirlo</a></div>
+    </div>
+    <p class="suave pequeno" id="aj-estado" role="status" style="margin:0"></p>
+    <div class="texto">
+      <h2 style="margin-bottom:8px">La alarma</h2>
+      <p>Esta página no puede sonar sola. Pon una alarma diaria en el reloj del móvil a la hora de arriba y pégala a algo que ya haces, como el café de la mañana.</p>
+      <h2 style="margin:16px 0 8px">Antes de empezar</h2>
+      <p>Todos los ejercicios son suaves y sin dolor. Si la mandíbula se bloquea o duele, o notas mareo u hormigueo, para y coméntalo con un fisioterapeuta o un logopeda.</p>
+      <p>El día cuenta cuando sumas al menos 8 minutos de práctica.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Datos de la rutina ---------- */
+var RUTINA = [
+  {id:"r1",b:"Respiración",n:"Respiración nasal lenta",seg:120,resp:[4,6],t:"Boca cerrada y lengua pegada al paladar. Inhala por la nariz cuatro segundos llevando el aire a la barriga y exhala seis. Sigue el círculo o el sonido."},
+  {id:"l6",b:"Lengua",n:"Sellado de labios",seg:30,desde:3,t:"Junta los labios con firmeza, sin apretar los dientes, diez segundos. Suelta y repite. La lengua sigue pegada al paladar."},
+  {id:"l1",b:"Lengua",n:"Lengua en reposo",seg:30,hasta:2,t:"Punta detrás de los dientes de arriba, sin tocarlos. Toda la lengua pegada al paladar, labios cerrados y dientes sin apretar. Mantén."},
+  {id:"l7",b:"Lengua",n:"Limpiaparabrisas",seg:30,desde:5,t:"Boca entreabierta. Lleva la punta de la lengua por el paladar de un lado a otro, de muela a muela, despacio y sin mover la mandíbula."},
+  {id:"l2",b:"Lengua",n:"Chasquidos",seg:30,hasta:4,t:"Pega la lengua al paladar y suéltala con un chasquido fuerte. Uno por segundo, sin mover la mandíbula."},
+  {id:"l3",b:"Lengua",n:"Succión mantenida",seg:30,t:"Aspira la lengua contra el paladar y abre la boca sin que se despegue. Aguanta diez segundos, descansa y repite.",t3:"Aspira la lengua contra el paladar y abre la boca sin que se despegue. Aguanta quince segundos, descansa y repite."},
+  {id:"l8",b:"Lengua",n:"Tragar con la lengua arriba",seg:30,desde:3,t:"Punta de la lengua detrás de los dientes de arriba y muelas juntas. Traga saliva sin que la lengua empuje los dientes ni se muevan los labios. Repite despacio."},
+  {id:"l4",b:"Lengua",n:"Estirar la lengua",seg:30,hasta:2,t:"Saca la lengua todo lo que puedas: hacia la barbilla, hacia la nariz y a cada lado. Cinco segundos en cada dirección."},
+  {id:"l5",b:"Lengua",n:"Barrido del paladar",seg:40,extra:true,t:"Arrastra la punta de la lengua por el paladar, desde los dientes hacia atrás, despacio, y vuelve."},
+  {id:"m1",b:"Mandíbula",n:"Abrir y cerrar",seg:30,t:"Con la punta de la lengua en el paladar, abre la boca despacio hasta donde llegues sin despegarla y cierra. Sin dolor ni chasquido."},
+  {id:"m2",b:"Mandíbula",n:"Laterales",seg:20,t:"Boca entreabierta. Lleva la mandíbula despacio a un lado y al otro, con recorrido corto y suave."},
+  {id:"m3",b:"Mandíbula",n:"Masaje de mejillas y sienes",seg:40,t:"Con las yemas, haz círculos lentos en el músculo de la mejilla, delante de la oreja, y luego en las sienes. Dientes separados."},
+  {id:"m4",b:"Mandíbula",n:"Apertura con resistencia",seg:40,extra:true,t:"Pon el puño bajo la barbilla y abre la boca despacio contra una resistencia suave. Lengua arriba."},
+  {id:"o1",b:"Orejas y cuello",n:"Orejas",seg:30,t:"Coge las orejas y tira suave hacia fuera, hacia arriba y hacia abajo. Luego masajea todo el pabellón con el pulgar."},
+  {id:"o2",b:"Orejas y cuello",n:"Cuello a los lados",seg:30,mitad:true,t:"Deja caer la oreja derecha hacia el hombro, con los hombros bajos. Cambia de lado cuando suene."},
+  {id:"o3",b:"Orejas y cuello",n:"Tarareo",seg:30,t:"Inhala por la nariz y exhala tarareando con la boca cerrada, largo y grave. Nota la vibración en la cara y el pecho."},
+  {id:"o4",b:"Orejas y cuello",n:"Giros de cuello",seg:40,extra:true,mitad:true,t:"Gira la cabeza despacio a la derecha, como mirando por encima del hombro. Cambia de lado cuando suene. Sin forzar."},
+  {id:"p1",b:"Postura",n:"Retracción de barbilla",seg:40,t:"De pie, mirada al frente. Lleva la barbilla hacia atrás, como haciendo doble mentón, dos segundos y suelta. Diez veces.",t3:"De pie, mirada al frente. Lleva la barbilla hacia atrás, como haciendo doble mentón, cuatro segundos y suelta. Diez veces."},
+  {id:"p2",b:"Postura",n:"Ángeles contra la pared",seg:60,t:"Espalda, cabeza y brazos contra la pared, codos a noventa grados. Sube y baja los brazos despacio sin despegarlos."},
+  {id:"p3",b:"Postura",n:"Abrir el pecho",seg:40,t:"Entrelaza las manos detrás de la espalda, junta los omóplatos y abre el pecho. Barbilla recogida, respira lento."},
+  {id:"p5",b:"Postura",n:"Flexor de cadera",seg:60,extra:true,mitad:true,t:"Zancada larga, rodilla de atrás en el suelo, pelvis hacia delante. Cambia de pierna cuando suene."},
+  {id:"p4",b:"Postura",n:"De pie alineado",seg:40,t:"Pies al ancho de las caderas. Orejas sobre hombros, hombros sobre caderas, costillas abajo y lengua arriba. Respira por la nariz."},
+  {id:"r2",b:"Respiración final",n:"Exhalación larga",seg:120,extra:true,resp:[4,8],t:"Para cerrar, inhala cuatro segundos por la nariz y exhala ocho. Hombros sueltos y lengua arriba."}
+];
+var FOCO_INICIAL = "papada";
+var FOCO = {
+  papada:{n:"papada y cuello",p:[
+    {id:"g1",n:"Barbilla contra el puño",seg:30,t:"Pon el puño, o una pelota blanda, entre la barbilla y el pecho y aprieta la barbilla hacia abajo cinco segundos. Suelta y repite."},
+    {id:"g2",n:"Lengua fuerte mirando arriba",seg:30,t:"Inclina un poco la cabeza hacia atrás, sin dolor. Aprieta toda la lengua contra el paladar cinco segundos, notando la tensión bajo la barbilla, y suelta."},
+    {id:"g3",n:"Beso al techo",seg:30,t:"Con la cabeza algo hacia atrás, saca los labios como para dar un beso al techo cinco segundos y relaja. Si molesta el cuello, inclina menos."},
+    {id:"g4",n:"Estirar la parte delantera del cuello",seg:30,mitad:true,t:"Apoya las manos bajo las clavículas, sujetando la piel. Lleva la barbilla arriba y hacia un lado. Cambia de lado cuando suene."}]},
+  lengua:{n:"lengua y garganta",p:[
+    {id:"f1",n:"Paladar con la «a»",seg:30,t:"Abre bien la boca y di «a» varias veces seguidas, cortas, y luego una larga. Nota cómo sube el fondo del paladar."},
+    {id:"f2",n:"Lengua contra cuchara",seg:30,t:"Saca la lengua recta y empuja la punta contra el dorso de una cuchara, o contra tu dedo, diez segundos. Descansa y repite."},
+    {id:"f3",n:"Lengua a la mejilla",seg:30,t:"Empuja la mejilla desde dentro con la lengua mientras la frenas con el dedo por fuera. Cinco veces por lado."}]},
+  mandibula:{n:"mandíbula",p:[
+    {id:"f4",n:"Mandíbula suelta",seg:30,t:"Labios juntos, dientes separados y lengua arriba. Deja la mandíbula colgar suelta y respira lento por la nariz. Esta es su postura de descanso."},
+    {id:"f5",n:"Apertura con resistencia",seg:30,t:"Pon el puño bajo la barbilla y abre la boca despacio contra una resistencia suave. Lengua arriba y sin dolor."},
+    {id:"f6",n:"Masaje del lateral del cuello",seg:30,mitad:true,t:"Pellizca suave el músculo que baja de detrás de la oreja a la clavícula y recórrelo de arriba abajo. Cambia de lado cuando suene."}]},
+  respiracion:{n:"respiración",p:[
+    {id:"f7",n:"Exhalación tarareada",seg:90,resp:[4,8],t:"Inhala cuatro segundos por la nariz y exhala ocho tarareando con la boca cerrada. Si te falta el aire, acorta la exhalación."}]},
+  postura:{n:"postura y cuello",p:[
+    {id:"f8",n:"Giros de cuello",seg:40,mitad:true,t:"Gira la cabeza despacio a la derecha, como mirando por encima del hombro. Cambia de lado cuando suene. Sin forzar."},
+    {id:"f9",n:"W contra la pared",seg:50,t:"De espaldas a la pared, brazos en forma de W. Lleva los omóplatos abajo y atrás cinco segundos y suelta. Barbilla recogida."}]}
+};
+var PREGUNTAS = [
+  {a:"lengua",q:"¿Roncas, o te han dicho que roncas?"},
+  {a:"lengua",q:"¿Duermes con la boca abierta o te despiertas con la boca seca?"},
+  {a:"mandibula",q:"¿Aprietas o rechinas los dientes, de día o de noche?"},
+  {a:"mandibula",q:"¿Notas la mandíbula cansada, con chasquidos o con dolor al masticar o al despertar?"},
+  {a:"respiracion",q:"¿Respiras por la boca durante el día sin darte cuenta?"},
+  {a:"respiracion",q:"¿Sueles tener la nariz taponada o te quedas sin aire al hablar o subir escaleras?"},
+  {a:"postura",q:"¿Pasas muchas horas sentado con la cabeza adelantada, ante la pantalla o el móvil?"},
+  {a:"postura",q:"¿Acabas el día con tensión o dolor en el cuello y los hombros?"},
+  {a:"papada",q:"¿Quieres trabajar la zona de debajo de la barbilla, la papada?"}
+];
+var FASES = [
+  {de:1,a:2,n:"Semanas 1 y 2",t:"Base: aprender cada gesto y coger resistencia."},
+  {de:3,a:4,n:"Semanas 3 y 4",t:"Mantenimientos más largos. Entran el sellado de labios y tragar con la lengua arriba."},
+  {de:5,a:6,n:"Semanas 5 y 6",t:"Combinaciones con más control: entra el limpiaparabrisas."},
+  {de:7,a:999,n:"Desde la semana 7",t:"Mantenimiento. Buen momento para pasar a 15 minutos."}
+];
+function esFoco(f){return Object.prototype.hasOwnProperty.call(FOCO,f)}
+var MINIS = {
+  calma:[{id:"c1",b:"Calma rápida",n:"Exhalación larga",seg:120,resp:[4,8],t:"Estés donde estés: boca cerrada y lengua arriba. Inhala cuatro segundos por la nariz y exhala ocho. Hombros sueltos."}],
+  chequeo:[
+    {id:"q1",b:"Chequeo",n:"Lengua arriba",seg:20,t:"Toda la lengua contra el paladar, labios cerrados y dientes separados."},
+    {id:"q2",b:"Chequeo",n:"Soltar la mandíbula",seg:20,t:"Deja caer la mandíbula un milímetro. Si notas tensión, masajea un momento las mejillas."},
+    {id:"q3",b:"Chequeo",n:"Recolocar la postura",seg:20,t:"Barbilla atrás, orejas sobre los hombros y hombros abajo. Tres respiraciones lentas por la nariz."}
+  ]
+};
+var METRICAS = [
+  {id:"mandibula",n:"Mandíbula suelta",a:"0 muy tensa · 10 suelta del todo"},
+  {id:"nariz",n:"Respiro por la nariz",a:"0 casi nunca · 10 siempre, también de noche"},
+  {id:"postura",n:"Postura erguida",a:"0 encorvado · 10 recto sin esfuerzo"},
+  {id:"sueno",n:"Sueño",a:"0 duermo mal · 10 me levanto descansado"}
+];
+var MIN_SEG_DIA = 480;
+var CLAVE_LOCAL = "rutina-cuerpo-v1";
+var DIAS_LETRA = ["L","M","X","J","V","S","D"];
+
+/* ---------- Utilidades ---------- */
+function $(id){return document.getElementById(id)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function dos(n){return String(n).padStart(2,"0")}
+function diaId(d){return d.getFullYear()+"-"+dos(d.getMonth()+1)+"-"+dos(d.getDate())}
+function deId(id){var p=String(id).split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function semanaId(d){
+  var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+  var dia=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-dia);
+  var y=t.getUTCFullYear(); var s=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);
+  return y+"-W"+dos(s);
+}
+function num(v,min,max,def){var n=Number(v);if(!isFinite(n))return def;return Math.min(max,Math.max(min,n))}
+function mmss(ms){var s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+dos(s%60)}
+function rutina(dur,sem,foco){
+  sem=sem||1;
+  var base=RUTINA.filter(function(p){return (dur===15||!p.extra)&&(!p.desde||sem>=p.desde)&&(!p.hasta||sem<=p.hasta)});
+  if(!esFoco(foco))return base;
+  var nombres={};base.forEach(function(p){nombres[p.n]=1});
+  var extra=FOCO[foco].p.filter(function(p){return !nombres[p.n]}).map(function(p){
+    var c={};Object.keys(p).forEach(function(k){c[k]=p[k]});c.b="Foco: "+FOCO[foco].n;return c});
+  var i=base.findIndex(function(p){return p.id==="p1"});if(i<0)i=base.length;
+  return base.slice(0,i).concat(extra,base.slice(i));
+}
+function rutinaHoy(){return rutina(estado.ajustes.duracion,semanaPlan(new Date()),estado.ajustes.foco)}
+function duracionTexto(seg){return Math.floor(seg/60)+(seg%60?":"+dos(seg%60):"")+" min"}
+function totalSeg(pasos){return pasos.reduce(function(a,p){return a+p.seg},0)}
+
+/* ---------- Estado y lógica ---------- */
+var estado = {dias:{},semanas:{},ajustes:{hora:"07:30",voz:true,duracion:10,foco:FOCO_INICIAL,test:null},modo:"cargando",aviso:""};
+function hecho(id){var d=estado.dias[id];return !!(d&&d.completada)}
+function racha(hoy){
+  var d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()),n=0;
+  if(!hecho(diaId(d)))d.setDate(d.getDate()-1);
+  while(hecho(diaId(d))){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function semanaPlan(hoy){
+  var ids=Object.keys(estado.dias).sort(); if(!ids.length)return 1;
+  var dif=Math.floor((new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate())-deId(ids[0]))/864e5);
+  return Math.max(1,Math.floor(dif/7)+1);
+}
+function constancia(hoy){
+  var ids=Object.keys(estado.dias).sort(); if(!ids.length)return 0;
+  var base=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate());
+  var n=Math.min(30,Math.max(1,Math.floor((base-deId(ids[0]))/864e5)+1)),h=0,d=new Date(base);
+  for(var i=0;i<n;i++){if(hecho(diaId(d)))h++;d.setDate(d.getDate()-1)}
+  return Math.round(h/n*100);
+}
+function lunes(hoy){var d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate());var w=d.getDay()||7;d.setDate(d.getDate()-w+1);return d}
+function hechosSemana(hoy){var d=lunes(hoy),n=0;for(var i=0;i<7;i++){if(hecho(diaId(d)))n++;d.setDate(d.getDate()+1)}return n}
+function minutosTotales(){var s=0;Object.keys(estado.dias).forEach(function(k){s+=num(estado.dias[k].segundos,0,1e7,0)});return Math.round(s/60)}
+
+/* ---------- Almacén: base de datos de la página, o este dispositivo si no hay ---------- */
+function usar(nombre){
+  try{ if(window.claude&&typeof window.claude.use==="function")return Promise.resolve(window.claude.use(nombre)).catch(function(){return null}) }catch(e){}
+  return Promise.resolve(null);
+}
+function leerLocal(){try{var j=JSON.parse(localStorage.getItem(CLAVE_LOCAL)||"null");if(j&&typeof j==="object")return j}catch(e){}return null}
+function guardarLocal(){try{localStorage.setItem(CLAVE_LOCAL,JSON.stringify({dias:estado.dias,semanas:estado.semanas,ajustes:estado.ajustes}))}catch(e){}}
+function aplicarAjustes(a){
+  if(!a)return;
+  estado.ajustes={hora:/^\d\d:\d\d$/.test(a.hora)?a.hora:"07:30",voz:a.voz!==false,duracion:Number(a.duracion)===15?15:10,
+    foco:esFoco(a.foco)?a.foco:"",
+    test:(a.test&&typeof a.test==="object"&&Array.isArray(a.test.r))?{fecha:String(a.test.fecha||"").slice(0,10),r:a.test.r.slice(0,PREGUNTAS.length).map(function(v){return num(v,0,2,0)})}:null};
+}
+function guardarAjustes(){
+  var a=estado.ajustes;
+  return escribir("ajustes","principal",{hora:a.hora,voz:a.voz,duracion:a.duracion,foco:a.foco||"",test:a.test||null,guardadoEn:new Date().toISOString()});
+}
+var cola=Promise.resolve();
+var dbListo=usar("db").then(function(db){
+  if(!db){
+    var l=leerLocal();
+    if(l){estado.dias=l.dias||{};estado.semanas=l.semanas||{};aplicarAjustes(l.ajustes)}
+    estado.modo="local";estado.aviso="Los datos se guardan solo en este dispositivo.";pintar();return null;
+  }
+  var fallo=function(){estado.aviso="No se han podido leer los datos guardados. Lo que hagas ahora se intentará guardar igual.";pintar()};
+  db.collection("dias").onSnapshot(function(s){
+    var d={};s.docs.forEach(function(x){d[x.id]=x.data()||{}});
+    estado.dias=d; if(!s.metadata.fromCache){estado.modo="nube";estado.aviso=""} pintar();
+  },fallo);
+  db.collection("semanas").onSnapshot(function(s){
+    var d={};s.docs.forEach(function(x){d[x.id]=x.data()||{}});estado.semanas=d;pintar();
+  },fallo);
+  db.doc("ajustes/principal").onSnapshot(function(s){
+    if(s.exists)aplicarAjustes(s.data()); if(!s.metadata.fromCache)estado.ajustesLeidos=true; pintar();
+  },fallo);
+  return db;
+});
+setTimeout(function(){if(estado.modo==="cargando"){estado.aviso="Todavía no se pueden leer tus datos guardados. Puedes hacer la sesión; se guardará al conectar.";pintar()}},10000);
+
+function escribir(col,id,doc){
+  cola=cola.then(function(){return dbListo}).then(function(db){
+    if(!db){guardarLocal();return}
+    return db.doc(col+"/"+id).set(doc);
+  }).catch(function(){estado.aviso="No se ha podido guardar el último cambio. Revisa la conexión y vuelve a intentarlo.";pintar()});
+  return cola;
+}
+function guardarDia(seg,incomodos,mini){
+  var id=diaId(new Date()),prev=estado.dias[id]||{};
+  var total=num(prev.segundos,0,1e6,0)+seg;
+  var inc=(Array.isArray(prev.incomodos)?prev.incomodos:[]).slice();
+  (incomodos||[]).forEach(function(x){if(inc.indexOf(x)<0)inc.push(x)});
+  var doc={fecha:id,segundos:total,sesiones:num(prev.sesiones,0,1e4,0)+(seg>0&&!mini?1:0),minis:num(prev.minis,0,1e4,0)+(mini?1:0),completada:total>=MIN_SEG_DIA,incomodos:inc,guardadoEn:new Date().toISOString()};
+  var copia={};Object.keys(estado.dias).forEach(function(k){copia[k]=estado.dias[k]});copia[id]=doc;estado.dias=copia;
+  pintar();return escribir("dias",id,doc);
+}
+
+/* ---------- Sonido y voz ---------- */
+var audio=null,voz=null,candado=null;
+usar("tts").then(function(t){voz=t});
+function iniciarAudio(){try{if(!audio){var C=window.AudioContext||window.webkitAudioContext;if(C)audio=new C()}if(audio&&audio.state==="suspended")audio.resume()}catch(e){audio=null}}
+function tono(f,dur,cuando,vol){
+  if(!audio)return;
+  try{var o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+(cuando||0);
+    o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+dur+0.05)}catch(e){}
+}
+function decir(txt){
+  if(!estado.ajustes.voz)return;
+  if(voz){try{voz.speak(txt,{language:"es"}).catch(function(){})}catch(e){}return}
+  try{if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang="es-ES";speechSynthesis.speak(u)}}catch(e){}
+}
+function callar(){try{if(voz)voz.stop()}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function pedirCandado(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(c){candado=c}).catch(function(){})}catch(e){}}
+function soltarCandado(){try{if(candado){candado.release();candado=null}}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(ses&&!document.hidden)pedirCandado()});
+
+/* ---------- Sesión ---------- */
+var ses=null,reloj=null;
+function textoPaso(p){return (ses&&ses.semana>=3&&p.t3)?p.t3:p.t}
+function empezar(pasos,mini){
+  iniciarAudio();pedirCandado();
+  pasos=pasos||rutinaHoy();
+  ses={mini:!!mini,pasos:pasos,total:totalSeg(pasos)*1000,i:0,restante:0,ultimo:Date.now(),pausada:false,activo:0,fase:"",mitad:false,semana:semanaPlan(new Date())};
+  mostrar("sesion");irPaso(0);
+  clearInterval(reloj);reloj=setInterval(tic,200);
+}
+function irPaso(i){
+  var p=ses.pasos[i];ses.i=i;ses.restante=p.seg*1000;ses.ultimo=Date.now();ses.fase="";ses.mitad=false;
+  $("s-bloque").textContent=p.b;$("s-cuenta").textContent=(i+1)+" de "+ses.pasos.length;
+  $("s-nombre").textContent=p.n;$("s-texto").textContent=textoPaso(p);
+  $("s-respira").hidden=!p.resp;$("s-tiempo").hidden=!!p.resp;
+  tono(660,0.18,0);tono(880,0.22,0.2);
+  decir(p.n+". "+textoPaso(p));pintarTiempo();
+}
+function hechoAntes(){var s=0;for(var k=0;k<ses.i;k++)s+=ses.pasos[k].seg*1000;return s}
+function pintarTiempo(){
+  var p=ses.pasos[ses.i],dur=p.seg*1000,pasado=dur-ses.restante;
+  $("s-tiempo").textContent=mmss(ses.restante);
+  $("s-barra").style.width=Math.min(100,(hechoAntes()+pasado)/ses.total*100).toFixed(1)+"%";
+  $("s-resto").textContent=(p.resp?mmss(ses.restante)+" de este ejercicio · ":"")+"quedan "+mmss(ses.total-hechoAntes()-pasado)+" de sesión";
+  if(p.resp){
+    var inh=p.resp[0]*1000,exh=p.resp[1]*1000,t=pasado%(inh+exh),inhala=t<inh;
+    var prog=inhala?t/inh:(t-inh)/exh,escala=inhala?0.6+0.4*prog:1-0.4*prog;
+    $("s-circulo").style.transform="scale("+escala.toFixed(3)+")";
+    $("s-fase").textContent=inhala?"Inhala":"Exhala";
+    $("s-fase-seg").textContent=Math.max(1,Math.ceil(((inhala?inh:inh+exh)-t)/1000));
+    var f=inhala?"in":"ex";
+    if(f!==ses.fase){if(ses.fase!==""||pasado>300)tono(inhala?392:294,0.5,0,0.12);ses.fase=f}
+  }
+}
+function tic(){
+  if(!ses||ses.pausada)return;
+  var ahora=Date.now(),d=Math.min(Math.max(ahora-ses.ultimo,0),1500);ses.ultimo=ahora;
+  ses.restante-=d;ses.activo+=d;
+  var p=ses.pasos[ses.i];
+  if(p.mitad&&!ses.mitad&&ses.restante<=p.seg*500){ses.mitad=true;tono(520,0.3,0);decir("Cambia de lado.")}
+  if(ses.restante<=0){siguiente();return}
+  pintarTiempo();
+}
+function siguiente(){if(ses.i+1>=ses.pasos.length)terminar();else irPaso(ses.i+1)}
+function pausar(){
+  ses.pausada=!ses.pausada;ses.ultimo=Date.now();
+  $("btn-pausa").textContent=ses.pausada?"Seguir":"Pausa";
+  if(ses.pausada)callar();
+}
+function terminar(){
+  clearInterval(reloj);reloj=null;callar();soltarCandado();
+  var seg=Math.round(ses.activo/1000),pasos=ses.pasos.slice(0,Math.min(ses.i+1,ses.pasos.length)),mini=ses.mini;ses=null;
+  $("btn-pausa").textContent="Pausa";
+  if(seg>=20){tono(523,0.2,0);tono(659,0.2,0.22);tono(784,0.4,0.44);guardarDia(seg,null,mini)}
+  if(mini){location.hash="#hoy";mostrar("hoy");return}
+  pintarFin(seg,pasos);mostrar("fin");
+}
+function pintarFin(seg,pasos){
+  var hoy=new Date(),d=estado.dias[diaId(hoy)]||{},total=num(d.segundos,0,1e6,0),ok=!!d.completada;
+  $("fin-titulo").textContent=ok?"Hecho. El día cuenta.":"Sesión guardada";
+  $("fin-detalle").textContent=ok?"Has practicado "+Math.round(seg/60)+" minutos en esta sesión.":"Llevas "+Math.floor(total/60)+" min hoy. Faltan "+Math.ceil((MIN_SEG_DIA-total)/60)+" para que el día cuente.";
+  $("fin-racha").textContent=racha(hoy);$("fin-min").textContent=Math.round(total/60);$("fin-sem").textContent=hechosSemana(hoy)+"/7";
+  var c=$("fin-chips");c.textContent="";
+  pasos.forEach(function(p){var b=el("button","chip",p.n);b.type="button";b.dataset.id=p.id;b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});c.appendChild(b)});
+}
+function listo(){
+  var ids=[];$("fin-chips").querySelectorAll('[aria-pressed="true"]').forEach(function(b){ids.push(b.dataset.id)});
+  if(ids.length&&estado.dias[diaId(new Date())])guardarDia(0,ids);
+  location.hash="#hoy";mostrar("hoy");
+}
+
+/* ---------- Pintado ---------- */
+var vistaActual="hoy";
+function mostrar(v){
+  vistaActual=v;
+  ["hoy","sesion","fin","registro","ajustes","test"].forEach(function(x){$("vista-"+x).hidden=x!==v});
+  $("nav").hidden=(v==="sesion"||v==="fin"||v==="test");
+  document.querySelectorAll("nav a").forEach(function(a){if(a.dataset.vista===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v!=="sesion")window.scrollTo(0,0);
+  pintar();
+}
+function pintarHoy(){
+  var hoy=new Date(),ok=hecho(diaId(hoy));
+  $("hoy-fecha").textContent=hoy.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+  var e=$("hoy-estado");e.textContent=ok?"Hecho hoy":"Pendiente hoy";e.className="pildora "+(ok?"bien":"pendiente");
+  $("btn-empezar").firstElementChild.textContent=ok?"Repetir":"Empezar";
+  var pasosHoy=rutinaHoy(),sem=semanaPlan(hoy);
+  $("empezar-min").textContent=duracionTexto(totalSeg(pasosHoy));
+  $("c-racha").textContent=racha(hoy);$("c-min").textContent=minutosTotales();$("c-const").textContent=constancia(hoy)+"%";
+  var s=$("semana");s.textContent="";var d=lunes(hoy),hid=diaId(hoy);
+  for(var i=0;i<7;i++){var id=diaId(d),c=el("div","dia"+(hecho(id)?" hecho":"")+(id===hid?" hoy":""));c.appendChild(el("i"));c.appendChild(el("span",null,DIAS_LETRA[i]));
+    c.setAttribute("aria-label",d.toLocaleDateString("es-ES",{weekday:"long"})+(hecho(id)?": hecho":": sin hacer"));s.appendChild(c);d.setDate(d.getDate()+1)}
+  $("nota-test").hidden=estado.modo==="cargando"||!!estado.ajustes.test;
+  var pl=$("plan");pl.textContent="";
+  FASES.forEach(function(f){var fila=el("div","bloque"),ahora=sem>=f.de&&sem<=f.a;fila.appendChild(el("b",null,f.n));
+    fila.appendChild(ahora?el("span","pildora bien","Ahora, semana "+sem):el("em",null,sem>f.a?"Hecha":""));fila.appendChild(el("p",null,f.t));pl.appendChild(fila)});
+  $("nota-alarma").textContent="Alarma diaria a las "+estado.ajustes.hora+" en el reloj del móvil."+(esFoco(estado.ajustes.foco)?" Foco del plan: "+FOCO[estado.ajustes.foco].n+".":"")+(num((estado.dias[hid]||{}).minis,0,1e4,0)?" Chequeos y calmas de hoy: "+num(estado.dias[hid].minis,0,1e4,0)+".":"");
+  $("nota-registro").hidden=estado.modo==="cargando"||!!estado.semanas[semanaId(hoy)];
+  var nd=$("nota-datos");nd.hidden=!estado.aviso;nd.textContent=estado.aviso;
+  var b=$("bloques");b.textContent="";var grupos=[],ult=null;
+  pasosHoy.forEach(function(p){if(!ult||ult.b!==p.b){ult={b:p.b,seg:0,n:[]};grupos.push(ult)}ult.seg+=p.seg;ult.n.push(p.n.toLowerCase())});
+  grupos.forEach(function(g){var f=el("div","bloque");f.appendChild(el("b",null,g.b));f.appendChild(el("em",null,mmss(g.seg*1000)));f.appendChild(el("p",null,g.n.join(", ")));b.appendChild(f)});
+}
+var regSucio=false,regSemana="";
+function pintarRegistro(){
+  var hoy=new Date(),sid=semanaId(hoy),act=estado.semanas[sid];
+  $("reg-semana").textContent="Semana del "+lunes(hoy).toLocaleDateString("es-ES",{day:"numeric",month:"long"})+(act?" · ya guardado, puedes corregirlo":" · sin guardar todavía");
+  var ids=Object.keys(estado.semanas).sort(),ultima=ids.length?estado.semanas[ids[ids.length-1]]:null;
+  if(regSemana!==sid){regSemana=sid;regSucio=false}
+  METRICAS.forEach(function(m){
+    var inp=$("reg-"+m.id);
+    if(!regSucio&&document.activeElement!==inp){var v=num((act||ultima||{})[m.id],0,10,5);inp.value=v;$("out-"+m.id).textContent=v}
+  });
+  $("btn-registro").disabled=estado.modo==="cargando";
+  var evo=$("reg-evo");evo.textContent="";
+  if(!ids.length){evo.appendChild(el("p","suave",estado.modo==="cargando"?"Leyendo tus registros…":"Aún no hay registros. El primero es tu punto de partida."));return}
+  METRICAS.forEach(function(m){
+    var vals=ids.map(function(k){return num(estado.semanas[k][m.id],0,10,null)}).filter(function(v){return v!==null});
+    var f=el("div","evo");f.appendChild(el("span",null,m.n));f.appendChild(grafica(vals,m.n));
+    f.appendChild(el("b",null,vals.length?vals[vals.length-1]:"–"));
+    var dif=vals.length>1?vals[vals.length-1]-vals[0]:null;
+    var em=el("em",dif===null?"":dif>0?"sube":dif<0?"baja":"",dif===null?"inicio":(dif>0?"+":"")+dif);f.appendChild(em);evo.appendChild(f);
+  });
+}
+function grafica(vals,nombre){
+  var NS="http://www.w3.org/2000/svg",W=124,H=34,m=4,s=document.createElementNS(NS,"svg");
+  s.setAttribute("viewBox","0 0 "+W+" "+H);s.setAttribute("role","img");s.setAttribute("aria-label",nombre+": "+vals.join(", "));
+  function y(v){return H-m-(v/10)*(H-2*m)}
+  function x(i){return vals.length<2?W-m:m+i*(W-2*m)/(vals.length-1)}
+  var base=document.createElementNS(NS,"line");base.setAttribute("x1",m);base.setAttribute("x2",W-m);base.setAttribute("y1",y(5));base.setAttribute("y2",y(5));
+  base.setAttribute("stroke","var(--linea)");base.setAttribute("stroke-dasharray","2 3");s.appendChild(base);
+  if(vals.length>1){var pl=document.createElementNS(NS,"polyline");pl.setAttribute("points",vals.map(function(v,i){return x(i).toFixed(1)+","+y(v).toFixed(1)}).join(" "));
+    pl.setAttribute("fill","none");pl.setAttribute("stroke","var(--acento)");pl.setAttribute("stroke-width","2");pl.setAttribute("stroke-linejoin","round");pl.setAttribute("stroke-linecap","round");s.appendChild(pl)}
+  if(vals.length){var c=document.createElementNS(NS,"circle");c.setAttribute("cx",x(vals.length-1));c.setAttribute("cy",y(vals[vals.length-1]));c.setAttribute("r","3.5");c.setAttribute("fill","var(--marca)");s.appendChild(c)}
+  return s;
+}
+function pintarAjustes(){
+  var a=estado.ajustes,carg=estado.modo==="cargando";
+  [["aj-hora",a.hora],["aj-dur",String(a.duracion)],["aj-foco",a.foco||""]].forEach(function(p){var e=$(p[0]);e.disabled=carg;if(document.activeElement!==e)e.value=p[1]});
+  var v=$("aj-voz");v.disabled=carg;if(document.activeElement!==v)v.checked=a.voz;
+  if(carg)$("aj-estado").textContent="Leyendo tus ajustes…";else if($("aj-estado").textContent==="Leyendo tus ajustes…")$("aj-estado").textContent="";
+}
+function pintar(){
+  if(vistaActual==="hoy")pintarHoy();
+  else if(vistaActual==="registro")pintarRegistro();
+  else if(vistaActual==="ajustes")pintarAjustes();
+  else if(vistaActual==="test")pintarTest();
+}
+var testSucio=false;
+function pintarTest(){
+  var t=estado.ajustes.test;
+  if(!testSucio&&t)t.r.forEach(function(v,i){var r=document.querySelector('input[name="tp'+i+'"][value="'+v+'"]');if(r)r.checked=true});
+  $("btn-test").disabled=estado.modo==="cargando";
+}
+
+/* ---------- Montaje ---------- */
+(function montarRegistro(){
+  var c=$("reg-campos");
+  METRICAS.forEach(function(m){
+    var f=el("div","campo"),l=el("label",null,m.n),o=el("output",null,"5"),i=el("input"),s=el("small",null,m.a);
+    l.htmlFor="reg-"+m.id;o.id="out-"+m.id;o.htmlFor="reg-"+m.id;i.type="range";i.min="0";i.max="10";i.step="1";i.value="5";i.id="reg-"+m.id;
+    i.addEventListener("input",function(){regSucio=true;o.textContent=i.value});
+    f.appendChild(l);f.appendChild(o);f.appendChild(i);f.appendChild(s);c.appendChild(f);
+  });
+})();
+$("form-registro").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var hoy=new Date(),sid=semanaId(hoy),doc={semana:sid,lunes:diaId(lunes(hoy)),guardadoEn:new Date().toISOString()};
+  METRICAS.forEach(function(m){doc[m.id]=num($("reg-"+m.id).value,0,10,5)});
+  var copia={};Object.keys(estado.semanas).forEach(function(k){copia[k]=estado.semanas[k]});copia[sid]=doc;estado.semanas=copia;regSucio=false;
+  $("reg-estado").textContent="Guardado.";pintar();escribir("semanas",sid,doc);
+});
+function cambiarAjustes(){
+  if(estado.modo==="cargando")return;
+  var f=$("aj-foco").value;
+  estado.ajustes={hora:/^\d\d:\d\d$/.test($("aj-hora").value)?$("aj-hora").value:estado.ajustes.hora,voz:$("aj-voz").checked,duracion:$("aj-dur").value==="15"?15:10,foco:esFoco(f)?f:"",test:estado.ajustes.test};
+  $("aj-estado").textContent="Guardado.";
+  guardarAjustes();
+}
+(function montarTest(){
+  var c=$("test-preguntas"),OPC=["No","A veces","Sí"];
+  PREGUNTAS.forEach(function(p,i){
+    var fs=el("fieldset","preg"),o=el("div","opc");fs.appendChild(el("legend",null,(i+1)+". "+p.q));
+    OPC.forEach(function(txt,v){var l=el("label"),r=el("input");r.type="radio";r.name="tp"+i;r.value=String(v);r.id="tp"+i+"-"+v;
+      r.addEventListener("change",function(){testSucio=true});l.appendChild(r);l.appendChild(el("span",null,txt));o.appendChild(l)});
+    fs.appendChild(o);c.appendChild(fs);
+  });
+})();
+$("form-test").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(estado.modo==="cargando")return;
+  var r=PREGUNTAS.map(function(p,i){var s=document.querySelector('input[name="tp'+i+'"]:checked');return s?num(s.value,0,2,0):0});
+  var puntos={papada:0,lengua:0,mandibula:0,respiracion:0,postura:0};PREGUNTAS.forEach(function(p,i){puntos[p.a]+=r[i]});
+  var foco="",max=1;["papada","lengua","mandibula","respiracion","postura"].forEach(function(a){if(puntos[a]>max){max=puntos[a];foco=a}});
+  var a=estado.ajustes;
+  estado.ajustes={hora:a.hora,voz:a.voz,duracion:a.duracion,foco:foco,test:{fecha:diaId(new Date()),r:r}};testSucio=false;
+  guardarAjustes();
+  var res=$("test-resultado");res.hidden=false;
+  res.textContent=(foco?"Tu foco es "+FOCO[foco].n+". La sesión diaria añade un bloque corto para esa zona; puedes cambiarlo en Ajustes.":"No sale una zona que destaque. Tu plan se queda con la rutina base, repartida por igual.")
+    +(foco==="papada"?" Estos ejercicios dan tono y la postura cambia cómo se ve la zona; la grasa solo baja con el peso general.":"")
+    +(r[0]===2?" Si además de roncar hay pausas al respirar mientras duermes o mucho sueño de día, coméntalo con tu médico: conviene descartar apnea.":"");
+});
+["aj-hora","aj-dur","aj-voz","aj-foco"].forEach(function(id){$(id).addEventListener("change",cambiarAjustes)});
+$("btn-empezar").addEventListener("click",function(){empezar()});
+$("btn-calma").addEventListener("click",function(){empezar(MINIS.calma,true)});
+$("btn-chequeo").addEventListener("click",function(){empezar(MINIS.chequeo,true)});
+$("btn-pausa").addEventListener("click",pausar);
+$("btn-saltar").addEventListener("click",function(){if(ses)siguiente()});
+$("btn-atras").addEventListener("click",function(){if(ses)irPaso(Math.max(0,ses.i-1))});
+$("btn-repetir").addEventListener("click",function(){if(ses){var p=ses.pasos[ses.i];decir(p.n+". "+textoPaso(p))}});
+$("btn-salir").addEventListener("click",function(){if(ses)terminar()});
+$("btn-listo").addEventListener("click",listo);
+function ruta(){
+  if(ses)return;
+  var h=location.hash.replace("#","");
+  mostrar(h==="registro"||h==="ajustes"||h==="test"?h:"hoy");
+}
+window.addEventListener("hashchange",ruta);
+ruta();
+})();
+</script>
+</body>
+</html>
