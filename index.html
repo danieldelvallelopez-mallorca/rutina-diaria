@@ -286,6 +286,7 @@ var RUTINA = [
   {id:"r2",b:"Respiración final",n:"Exhalación larga",seg:120,extra:true,resp:[4,8],t:"Para cerrar, inhala cuatro segundos por la nariz y exhala ocho. Hombros sueltos y lengua arriba."}
 ];
 var FOCO_INICIAL = "papada";
+var HORA_INICIAL = "09:30";
 var FOCO = {
   papada:{n:"papada y cuello",p:[
     {id:"g1",n:"Barbilla contra el puño",seg:30,t:"Pon el puño, o una pelota blanda, entre la barbilla y el pecho y aprieta la barbilla hacia abajo cinco segundos. Suelta y repite."},
@@ -371,7 +372,7 @@ function duracionTexto(seg){return Math.floor(seg/60)+(seg%60?":"+dos(seg%60):""
 function totalSeg(pasos){return pasos.reduce(function(a,p){return a+p.seg},0)}
 
 /* ---------- Estado y lógica ---------- */
-var estado = {dias:{},semanas:{},ajustes:{hora:"07:30",voz:true,duracion:10,foco:FOCO_INICIAL,test:null},modo:"cargando",aviso:""};
+var estado = {dias:{},semanas:{},ajustes:{hora:HORA_INICIAL,voz:true,duracion:10,foco:FOCO_INICIAL,test:null},modo:"cargando",aviso:""};
 function hecho(id){var d=estado.dias[id];return !!(d&&d.completada)}
 function racha(hoy){
   var d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()),n=0;
@@ -404,7 +405,7 @@ function leerLocal(){try{var j=JSON.parse(localStorage.getItem(CLAVE_LOCAL)||"nu
 function guardarLocal(){try{localStorage.setItem(CLAVE_LOCAL,JSON.stringify({dias:estado.dias,semanas:estado.semanas,ajustes:estado.ajustes}))}catch(e){}}
 function aplicarAjustes(a){
   if(!a)return;
-  estado.ajustes={hora:/^\d\d:\d\d$/.test(a.hora)?a.hora:"07:30",voz:a.voz!==false,duracion:Number(a.duracion)===15?15:10,
+  estado.ajustes={hora:/^\d\d:\d\d$/.test(a.hora)?a.hora:HORA_INICIAL,voz:a.voz!==false,duracion:Number(a.duracion)===15?15:10,
     foco:esFoco(a.foco)?a.foco:"",
     test:(a.test&&typeof a.test==="object"&&Array.isArray(a.test.r))?{fecha:String(a.test.fecha||"").slice(0,10),r:a.test.r.slice(0,PREGUNTAS.length).map(function(v){return num(v,0,2,0)})}:null};
 }
@@ -569,6 +570,7 @@ function pintarHoy(){
   FASES.forEach(function(f){var fila=el("div","bloque"),ahora=sem>=f.de&&sem<=f.a;fila.appendChild(el("b",null,f.n));
     fila.appendChild(ahora?el("span","pildora bien","Ahora, semana "+sem):el("em",null,sem>f.a?"Hecha":""));fila.appendChild(el("p",null,f.t));pl.appendChild(fila)});
   $("nota-alarma").textContent="Alarma diaria a las "+estado.ajustes.hora+" en el reloj del móvil."+(esFoco(estado.ajustes.foco)?" Foco del plan: "+FOCO[estado.ajustes.foco].n+".":"")+(num((estado.dias[hid]||{}).minis,0,1e4,0)?" Chequeos y calmas de hoy: "+num(estado.dias[hid].minis,0,1e4,0)+".":"");
+  var cambiar=el("a",null,"Cambiar la hora");cambiar.href="#ajustes";$("nota-alarma").appendChild(document.createTextNode(" "));$("nota-alarma").appendChild(cambiar);
   $("nota-registro").hidden=estado.modo==="cargando"||!!estado.semanas[semanaId(hoy)];
   var nd=$("nota-datos");nd.hidden=!estado.aviso;nd.textContent=estado.aviso;
   var b=$("bloques");b.textContent="";var grupos=[],ult=null;
