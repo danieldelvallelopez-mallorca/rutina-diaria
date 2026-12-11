@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Rutina diaria de cuerpo</title>
-<meta name="claude:search" content="App personal de hábito diario: una sesión guiada de 10 o 15 minutos con voz, temporizador y círculo de respiración para ejercicios de respiración nasal, lengua, mandíbula, orejas, cuello y postura. Empieza con un test de nueve preguntas que elige el foco y sigue un plan de seis semanas que va subiendo. Incluye dos sesiones cortas para el día, una de calma y un chequeo de lengua, mandíbula y postura. Lleva la racha de días, la constancia de 30 días y un registro semanal de cuatro notas con su evolución. Pensada para el móvil, en verde pino sobre gris liquen. También: rutina miofuncional, rutina de postura, entrenador de respiración.">
+<meta name="claude:search" content="App personal de hábito diario: una sesión guiada de 10 o 15 minutos con voz, temporizador, círculo de respiración y un dibujo animado de cada ejercicio, para ejercicios de respiración nasal, lengua, mandíbula, orejas, cuello y postura. Empieza con un test de nueve preguntas que elige el foco y sigue un plan de seis semanas que va subiendo. Incluye dos sesiones cortas para el día, una de calma y un chequeo de lengua, mandíbula y postura. Lleva la racha de días, la constancia de 30 días y un registro semanal de cuatro notas con su evolución. Pensada para el móvil, en verde pino sobre gris liquen. También: rutina miofuncional, rutina de postura, entrenador de respiración.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--marca);outline-offset:2px}
 .app{max-width:480px;margin:0 auto;min-height:100%;padding:16px 20px 32px;display:flex;flex-direction:column;gap:20px}
 nav{display:flex;gap:6px;border-bottom:1px solid var(--linea);padding-bottom:10px}
-nav a{flex:1;text-align:center;text-decoration:none;color:var(--tinta-suave);font-weight:600;font-size:15px;padding:10px 4px;border-radius:10px}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--tinta-suave);font-weight:600;font-size:14px;padding:10px 2px;border-radius:10px}
 nav a[aria-current="page"]{color:var(--tinta);background:var(--panel);box-shadow:inset 0 0 0 1px var(--linea)}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-0.01em}
 h1{font-size:30px;font-weight:700;line-height:1.05}
@@ -118,6 +118,25 @@ h2{font-size:19px;font-weight:650}
 .ajuste label,.ajuste span.t{font-weight:650}
 .ajuste input[type=time],.ajuste select{font:inherit;color:var(--tinta);background:var(--panel);border:1.5px solid var(--linea);border-radius:10px;padding:9px 10px}
 .ajuste input[type=checkbox]{width:26px;height:26px;accent-color:var(--acento)}
+.dibujo{width:168px;height:168px;background:var(--panel);border:1px solid var(--linea);border-radius:18px;flex:none}
+.dibujo svg{display:block;width:100%;height:100%}
+.d-l{stroke:var(--tinta);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.d-fina{stroke-width:2}
+.d-f{fill:var(--panel);stroke:var(--tinta);stroke-width:3}
+.d-p{fill:var(--tinta)}
+.d-t{fill:var(--acento)}
+.d-m{stroke:var(--marca);stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.d-mf{fill:var(--marca)}
+.d-s{stroke:var(--tinta-suave);stroke-width:2;stroke-dasharray:4 6;fill:none;opacity:.6}
+.d-x{font-family:var(--display);font-size:28px;font-weight:750;fill:var(--marca)}
+#s-tiempo.chico{font-size:54px}
+#s-dibujo .dibujo{width:224px;height:224px}
+.tarjeta{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+.tarjeta .dibujo{width:112px;height:112px;border-radius:14px}
+.tarjeta small{color:var(--tinta-suave);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.05em;display:block}
+.tarjeta b{display:block;font-family:var(--display);font-size:18px;line-height:1.15}
+.tarjeta p{margin:4px 0 0;font-size:14px;color:var(--tinta-suave)}
+#guia-lista h2{margin-top:16px}
 .texto p{margin:0 0 10px;max-width:60ch}
 .preg{border:0;margin:0;padding:14px 0;border-bottom:1px solid var(--linea);min-width:0}
 .preg legend{font-weight:650;padding:0;margin-bottom:10px}
@@ -137,6 +156,7 @@ h2{font-size:19px;font-weight:650}
 <div class="app">
   <nav id="nav" aria-label="Secciones">
     <a href="#hoy" data-vista="hoy">Hoy</a>
+    <a href="#guia" data-vista="guia">Ejercicios</a>
     <a href="#registro" data-vista="registro">Registro</a>
     <a href="#ajustes" data-vista="ajustes">Ajustes</a>
   </nav>
@@ -166,11 +186,17 @@ h2{font-size:19px;font-weight:650}
     <div>
       <h2>La sesión de hoy</h2>
       <div class="bloques" id="bloques"></div>
+      <p class="pequeno" style="margin:10px 0 0"><a href="#guia" style="color:var(--acento);font-weight:650">Ver cómo se hace cada ejercicio</a></p>
     </div>
     <div>
       <h2>Tu plan de 6 semanas</h2>
       <div class="bloques" id="plan"></div>
     </div>
+  </section>
+
+  <section class="vista" id="vista-guia" hidden>
+    <div><h1>Cómo se hace cada ejercicio</h1><p class="suave" style="margin:6px 0 0">Mira el dibujo y lee la pauta. En la sesión verás el mismo dibujo mientras la voz te guía.</p></div>
+    <div id="guia-lista"></div>
   </section>
 
   <section class="vista" id="vista-test" hidden>
@@ -189,6 +215,7 @@ h2{font-size:19px;font-weight:650}
     <h1 id="s-nombre"></h1>
     <p id="s-texto"></p>
     <div class="s-centro">
+      <div id="s-dibujo" hidden></div>
       <div id="s-tiempo" role="timer" aria-live="off">0:00</div>
       <div class="s-respira" id="s-respira" hidden><i id="s-circulo"></i><div><b id="s-fase">Inhala</b><span id="s-fase-seg">4</span></div></div>
       <div id="s-resto"></div>
@@ -371,6 +398,118 @@ function rutinaHoy(){return rutina(estado.ajustes.duracion,semanaPlan(new Date()
 function duracionTexto(seg){return Math.floor(seg/60)+(seg%60?":"+dos(seg%60):"")+" min"}
 function totalSeg(pasos){return pasos.reduce(function(a,p){return a+p.seg},0)}
 
+/* ---------- Dibujos animados de cada ejercicio ---------- */
+var LENGUA={
+  baja:"M 107 115 C 114 111 130 113 139 112 C 131 123 115 124 107 115 Z",
+  arriba:"M 107 104 C 114 91 131 91 140 105 C 131 109 116 109 107 104 Z",
+  atras:"M 107 104 C 112 92 121 92 127 96 C 124 106 114 108 107 104 Z",
+  fabajo:"M 107 116 C 120 108 142 110 158 130 C 146 127 122 126 107 116 Z",
+  farriba:"M 107 114 C 120 106 142 104 158 92 C 148 106 122 120 107 114 Z",
+  frecta:"M 107 114 C 120 106 142 106 163 110 C 146 116 122 120 107 114 Z",
+  fcorta:"M 107 114 C 120 106 140 106 156 110 C 144 116 122 120 107 114 Z"
+};
+function anim(attr,vals,dur,ini){return '<animate attributeName="'+attr+'" values="'+vals+'" dur="'+dur+'s"'+(ini?' begin="'+ini+'s"':'')+' repeatCount="indefinite"/>'}
+function giro(vals,cx,cy,dur){return '<animateTransform attributeName="transform" type="rotate" values="'+vals.map(function(v){return v+" "+cx+" "+cy}).join(";")+'" dur="'+dur+'s" repeatCount="indefinite"/>'}
+function mueve(vals,dur){return '<animateTransform attributeName="transform" type="translate" values="'+vals+'" dur="'+dur+'s" repeatCount="indefinite"/>'}
+function flecha(x1,y1,x2,y2,pulso){
+  var a=Math.atan2(y2-y1,x2-x1),h=8;function pt(d){return (x2-h*Math.cos(a+d)).toFixed(1)+" "+(y2-h*Math.sin(a+d)).toFixed(1)}
+  return '<g class="d-m">'+(pulso?anim("opacity","0.15;1;1;0.15",pulso):"")+'<path d="M '+x1+' '+y1+' L '+x2+' '+y2+' M '+pt(0.5)+' L '+x2+' '+y2+' L '+pt(-0.5)+'"/></g>';
+}
+function orbita(cx,cy,dur){return '<g>'+giro([0,360],cx,cy,dur)+'<circle class="d-mf" cx="'+(cx+7)+'" cy="'+cy+'" r="4"/></g>'}
+function onda(x,y,ini){return '<path class="d-m" opacity="0" d="M '+x+' '+(y-9)+' Q '+(x+7)+' '+y+' '+x+' '+(y+9)+'">'+anim("opacity","0;1;0",1.6,ini)+'</path>'}
+function perfil(o){
+  var d=o.dur||4,l=o.lengua||["arriba"];
+  return '<path class="d-l" d="M 72 132 L 66 196 M 110 137 L 114 196"/>'+(o.fondo||"")
+    +'<g>'+(o.cabeza?giro(o.cabeza,92,140,d):"")+(o.tuck?mueve(o.tuck,d):"")
+    +'<path class="d-l" d="M 72 132 C 34 116 30 42 88 30 C 128 27 147 54 144 80 L 153 95 L 144 99 L 144 106"/>'
+    +'<path class="d-l d-fina" d="M 144 106 L 139 106 C 131 90 114 90 107 104"/>'
+    +'<circle class="d-p" cx="127" cy="74" r="2.6"/><path class="d-l d-fina" d="M 85 78 C 76 79 76 97 85 97"/>'
+    +'<path class="d-t" d="'+LENGUA[l[0]]+'">'+(l.length>1?anim("d",l.map(function(k){return LENGUA[k]}).join(";"),d):"")+'</path>'
+    +'<g>'+(o.mandibula?giro(o.mandibula,90,100,d):"")
+    +'<path class="d-l" d="M 144 109 L 143 126 C 140 138 124 142 110 137 L 94 124"/><path class="d-l d-fina" d="M 144 109 L 139 109 C 131 125 114 125 107 112"/></g>'
+    +(o.enCabeza||"")+'</g>'+(o.encima||"");
+}
+function frontal(o){
+  var d=o.dur||4;
+  return '<path class="d-l" d="M 40 198 C 44 170 76 162 86 158 L 86 138 M 114 138 L 114 158 C 124 162 156 170 160 198"/>'+(o.fondo||"")
+    +'<g>'+(o.cabeza?giro(o.cabeza,100,152,d):"")
+    +'<g>'+(o.orejaI?mueve(o.orejaI,d):"")+'<ellipse class="d-f" cx="54" cy="90" rx="7" ry="12"/></g>'
+    +'<g>'+(o.orejaD?mueve(o.orejaD,d):"")+'<ellipse class="d-f" cx="146" cy="90" rx="7" ry="12"/></g>'
+    +'<ellipse class="d-f" cx="100" cy="88" rx="44" ry="54"/>'
+    +'<g>'+(o.rasgos?mueve(o.rasgos,d):"")
+    +'<circle class="d-p" cx="84" cy="78" r="2.6"/><circle class="d-p" cx="116" cy="78" r="2.6"/><path class="d-l d-fina" d="M 100 84 L 96 99 L 103 99"/>'
+    +'<g>'+(o.mandibula?mueve(o.mandibula,d):"")+(o.boca||'<path class="d-l" d="M 88 115 Q 100 120 112 115"/>')+'<path class="d-l d-fina" d="M 84 131 C 92 139 108 139 116 131"/></g>'
+    +'</g>'+(o.enCabeza||"")+'</g>'+(o.encima||"");
+}
+function figura(o){
+  var d=o.dur||4;
+  function seg(a,b){
+    var s='<line class="d-l" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+a[2]+'" y2="'+a[3]+'">';
+    if(b)["x1","y1","x2","y2"].forEach(function(k,i){if(a[i]!==b[i])s+=anim(k,a[i]+";"+b[i]+";"+b[i]+";"+a[i],d)});
+    return s+'</line>';
+  }
+  var s=(o.fondo||"")+'<path class="d-l" d="M 100 48 L 100 120 M 100 120 L 86 190 M 100 120 L 114 190 M 80 60 L 120 60"/><circle class="d-f" cx="100" cy="34" r="14"/>';
+  o.a.forEach(function(a,i){s+=seg(a,o.b&&o.b[i])});
+  return s+(o.encima||"");
+}
+function lado(o){
+  var d=o.dur||4,hx=o.cabezaX,x0=hx?hx[0]:100;
+  return (o.fondo||"")
+    +'<line class="d-l" x1="'+(hx?x0-3:100)+'" y1="50" x2="100" y2="120">'+(hx?anim("x1",(x0-3)+";"+hx[1]+";"+hx[1]+";"+(x0-3),d):"")+'</line>'
+    +'<path class="d-l" d="M 100 120 L 100 188 L 116 188"/>'+(o.brazo||'<path class="d-l" d="M 100 64 L 103 112"/>')
+    +'<circle class="d-f" cx="'+x0+'" cy="36" r="13">'+(hx?anim("cx",x0+";"+hx[1]+";"+hx[1]+";"+x0,d):"")+'</circle>'+(o.encima||"");
+}
+var W_A=[[80,60,62,86],[62,86,58,56],[120,60,138,86],[138,86,142,56]];
+var W_B=[[80,60,68,42],[68,42,74,12],[120,60,132,42],[132,42,126,12]];
+var W_C=[[80,60,66,94],[66,94,54,68],[120,60,134,94],[134,94,146,68]];
+var PARED='<rect class="d-s" x="34" y="6" width="132" height="188" rx="4"/>';
+var DIBUJOS={
+  r1:function(){return '<circle class="d-t" cx="100" cy="100" r="44">'+anim("r","40;78;40",10)+'</circle>'},
+  l1:function(){return perfil({lengua:["baja","arriba","arriba","baja"],dur:5})},
+  l2:function(){return perfil({lengua:["arriba","arriba","baja","arriba"],dur:1.2,encima:'<g class="d-m" opacity="0">'+anim("opacity","0;0;1;0",1.2)+'<path d="M 160 98 L 171 93 M 162 108 L 174 108 M 160 118 L 171 123"/></g>'})},
+  l3:function(){return perfil({lengua:["arriba"],mandibula:[0,14,14,0],dur:5})},
+  l4:function(){return perfil({lengua:["fabajo","fabajo","farriba","farriba","fabajo"],mandibula:[12,12],dur:6})},
+  l5:function(){return perfil({lengua:["arriba","atras","arriba"],mandibula:[6,6],dur:3})},
+  l6:function(){return perfil({lengua:["arriba"],dur:3,encima:flecha(170,92,152,103,3)+flecha(170,124,152,113,3)})},
+  l7:function(){return frontal({dur:3,boca:'<ellipse class="d-f" cx="100" cy="116" rx="15" ry="8"/><circle class="d-t" cx="100" cy="113" r="4.5">'+anim("cx","90;110;90",3)+'</circle>'})},
+  l8:function(){return perfil({lengua:["arriba"],dur:2.5,encima:flecha(103,118,99,152,2.5)})},
+  m1:function(){return perfil({lengua:["arriba"],mandibula:[0,13,0],dur:4})},
+  m2:function(){return frontal({mandibula:"0 0;7 0;0 0;-7 0;0 0",dur:4,boca:'<ellipse class="d-f" cx="100" cy="116" rx="12" ry="5"/>'})},
+  m3:function(){return frontal({encima:orbita(64,112,3)+orbita(136,112,3)+orbita(60,70,3)+orbita(140,70,3)})},
+  m4:function(){return perfil({lengua:["arriba"],mandibula:[0,9,0],dur:4,encima:'<circle class="d-f" cx="128" cy="156" r="13"/>'+flecha(128,190,128,174,4)})},
+  o1:function(){return frontal({orejaI:"0 0;-9 0;0 0;-5 -8;0 0;-5 8;0 0",orejaD:"0 0;9 0;0 0;5 -8;0 0;5 8;0 0",dur:7})},
+  o2:function(){return frontal({cabeza:[0,18,18,0,-18,-18,0],dur:8})},
+  o3:function(){return perfil({lengua:["arriba"],encima:onda(162,92,0)+onda(171,92,0.4)+onda(180,92,0.8)})},
+  o4:function(){return frontal({rasgos:"0 0;15 0;15 0;0 0;-15 0;-15 0;0 0",dur:8})},
+  p1:function(){return perfil({lengua:["arriba"],tuck:"0 0;-11 2;-11 2;0 0",dur:4,encima:flecha(182,112,162,112,4)})},
+  p2:function(){return figura({a:W_A,b:W_B,fondo:PARED,dur:5})},
+  p3:function(){var d=4;return '<line class="d-l" x1="100" y1="50" x2="100" y2="120"/><path class="d-l" d="M 100 120 L 100 188 L 116 188"/>'
+    +'<line class="d-l" x1="100" y1="64" x2="103" y2="96">'+anim("x2","103;84;84;103",d)+'</line>'
+    +'<line class="d-l" x1="103" y1="96" x2="104" y2="122">'+anim("x1","103;84;84;103",d)+anim("x2","104;76;76;104",d)+anim("y2","122;116;116;122",d)+'</line>'
+    +'<circle class="d-f" cx="100" cy="36" r="13"/>'+flecha(108,76,132,76,d)},
+  p4:function(){return lado({cabezaX:[114,100],fondo:'<line class="d-s" x1="100" y1="10" x2="100" y2="196"/>',dur:5})},
+  p5:function(){return '<path class="d-l" d="M 104 54 L 100 112 M 100 112 L 134 128 L 136 188 L 152 188 M 100 112 L 72 152 L 60 187 L 28 188 M 104 66 L 113 108"/><circle class="d-f" cx="105" cy="40" r="13"/>'+flecha(80,98,80,122,3)},
+  f1:function(){return perfil({lengua:["baja"],mandibula:[14,14],dur:2,encima:'<text class="d-x" x="166" y="122">A'+anim("opacity","0.2;1;0.2",2)+'</text>'})},
+  f2:function(){return perfil({lengua:["frecta","fcorta","frecta"],mandibula:[8,8],dur:3,encima:'<ellipse class="d-f" cx="169" cy="110" rx="4" ry="12"/><path class="d-l" d="M 173 113 L 195 124"/>'})},
+  f3:function(){return frontal({encima:'<circle class="d-t" cx="70" cy="112" r="5">'+anim("r","3;9;3",3)+'</circle><circle class="d-mf" cx="48" cy="112" r="4.5"/>'})},
+  f4:function(){return perfil({lengua:["arriba"],mandibula:[0,4,4,0],dur:5})},
+  f6:function(){return frontal({encima:'<circle class="d-mf" cx="74" cy="128" r="5">'+anim("cy","128;160;128",4)+anim("cx","72;84;72",4)+'</circle>'})},
+  f9:function(){return figura({a:W_A,b:W_C,fondo:PARED,dur:4})},
+  g1:function(){return perfil({lengua:["arriba"],cabeza:[0,7,7,0],dur:5,encima:'<circle class="d-f" cx="131" cy="158" r="13"/>'})},
+  g2:function(){return perfil({lengua:["baja","arriba","arriba","baja"],cabeza:[-16,-16],dur:5})},
+  g3:function(){return perfil({lengua:["arriba"],cabeza:[-20,-20],dur:3,enCabeza:'<circle class="d-mf" cx="149" cy="108" r="3">'+anim("r","2;6;2",3)+'</circle>'})},
+  g4:function(){return perfil({lengua:["arriba"],cabeza:[0,-22,-22,0],dur:6,encima:'<path class="d-m" d="M 100 190 L 130 194"/>'+flecha(126,182,130,156,6)})}
+};
+DIBUJOS.r2=DIBUJOS.c1=DIBUJOS.f7=DIBUJOS.r1;DIBUJOS.f5=DIBUJOS.m4;DIBUJOS.f8=DIBUJOS.o4;DIBUJOS.q1=DIBUJOS.l1;DIBUJOS.q2=DIBUJOS.f4;DIBUJOS.q3=DIBUJOS.p4;
+var POCO_MOVIMIENTO=false;try{POCO_MOVIMIENTO=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+function dibujo(p){
+  var f=DIBUJOS[p.id];if(!f)return null;
+  var caja=el("div","dibujo");caja.innerHTML='<svg viewBox="0 0 200 200" role="img">'+f()+'</svg>';
+  var svg=caja.firstChild;svg.setAttribute("aria-label","Dibujo animado: "+p.n);
+  if(POCO_MOVIMIENTO){try{svg.pauseAnimations();svg.setCurrentTime(1.5)}catch(e){}}
+  return caja;
+}
+
 /* ---------- Estado y lógica ---------- */
 var estado = {dias:{},semanas:{},ajustes:{hora:HORA_INICIAL,voz:true,duracion:10,foco:FOCO_INICIAL,test:null},modo:"cargando",aviso:""};
 function hecho(id){var d=estado.dias[id];return !!(d&&d.completada)}
@@ -487,6 +626,8 @@ function irPaso(i){
   $("s-bloque").textContent=p.b;$("s-cuenta").textContent=(i+1)+" de "+ses.pasos.length;
   $("s-nombre").textContent=p.n;$("s-texto").textContent=textoPaso(p);
   $("s-respira").hidden=!p.resp;$("s-tiempo").hidden=!!p.resp;
+  var caja=$("s-dibujo"),dj=p.resp?null:dibujo(p);caja.textContent="";if(dj)caja.appendChild(dj);caja.hidden=!dj;
+  $("s-tiempo").className=dj?"chico":"";
   tono(660,0.18,0);tono(880,0.22,0.2);
   decir(p.n+". "+textoPaso(p));pintarTiempo();
 }
@@ -548,7 +689,7 @@ function listo(){
 var vistaActual="hoy";
 function mostrar(v){
   vistaActual=v;
-  ["hoy","sesion","fin","registro","ajustes","test"].forEach(function(x){$("vista-"+x).hidden=x!==v});
+  ["hoy","sesion","fin","registro","ajustes","test","guia"].forEach(function(x){$("vista-"+x).hidden=x!==v});
   $("nav").hidden=(v==="sesion"||v==="fin"||v==="test");
   document.querySelectorAll("nav a").forEach(function(a){if(a.dataset.vista===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v!=="sesion")window.scrollTo(0,0);
@@ -621,6 +762,27 @@ function pintar(){
   else if(vistaActual==="registro")pintarRegistro();
   else if(vistaActual==="ajustes")pintarAjustes();
   else if(vistaActual==="test")pintarTest();
+  else if(vistaActual==="guia")pintarGuia();
+}
+var guiaClave="";
+function tarjeta(p){
+  var t=el("div","tarjeta"),d=dibujo(p),c=el("div");if(d)t.appendChild(d);
+  c.appendChild(el("small",null,p.b+" · "+mmss(p.seg*1000)));c.appendChild(el("b",null,p.n));c.appendChild(el("p",null,p.t));t.appendChild(c);return t;
+}
+function pintarGuia(){
+  var hoy=rutinaHoy(),clave=hoy.map(function(p){return p.id}).join(",");
+  if(clave===guiaClave)return;guiaClave=clave;
+  var l=$("guia-lista"),vistos={},resto=[];l.textContent="";
+  l.appendChild(el("h2",null,"La sesión de hoy"));
+  hoy.forEach(function(p){vistos[p.n]=1;l.appendChild(tarjeta(p))});
+  RUTINA.forEach(function(p){if(!vistos[p.n]){vistos[p.n]=1;resto.push(p)}});
+  Object.keys(FOCO).forEach(function(k){FOCO[k].p.forEach(function(p){
+    if(vistos[p.n])return;vistos[p.n]=1;var c={};Object.keys(p).forEach(function(x){c[x]=p[x]});c.b="Foco: "+FOCO[k].n;resto.push(c)})});
+  if(resto.length){
+    l.appendChild(el("h2",null,"Otros ejercicios del plan"));
+    l.appendChild(el("p","suave pequeno","Entran en semanas posteriores, en la sesión de 15 minutos o al elegir otro foco."));
+    resto.forEach(function(p){l.appendChild(tarjeta(p))});
+  }
 }
 var testSucio=false;
 function pintarTest(){
@@ -689,7 +851,7 @@ $("btn-listo").addEventListener("click",listo);
 function ruta(){
   if(ses)return;
   var h=location.hash.replace("#","");
-  mostrar(h==="registro"||h==="ajustes"||h==="test"?h:"hoy");
+  mostrar(h==="registro"||h==="ajustes"||h==="test"||h==="guia"?h:"hoy");
 }
 window.addEventListener("hashchange",ruta);
 ruta();
