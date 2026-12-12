@@ -62,6 +62,7 @@ h2{font-size:19px;font-weight:650}
 .minis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .minis .btn{text-align:left;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .minis .btn span{font-size:13px;font-weight:500;color:var(--tinta-suave)}
+.minis .btn.ancho{grid-column:1/-1}
 .cifras{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .cifra{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:12px 12px 10px}
 .cifra b{display:block;font-family:var(--display);font-size:32px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
@@ -182,6 +183,7 @@ h2{font-size:19px;font-weight:650}
     <div class="minis">
       <button class="btn" id="btn-calma" type="button"><b>Calma rápida</b><span>2 min de exhalación larga</span></button>
       <button class="btn" id="btn-chequeo" type="button"><b>Chequeo</b><span>1 min: lengua, mandíbula y postura</span></button>
+      <button class="btn ancho" id="btn-rollo" type="button"><b>Cuello con rollo</b><span>3 min en el suelo, con un rollo de papel higiénico</span></button>
     </div>
     <div class="cifras">
       <div class="cifra racha"><b id="c-racha">0</b><span>días seguidos</span></div>
@@ -368,6 +370,11 @@ var MINIS = {
     {id:"q1",b:"Chequeo",n:"Lengua arriba",seg:20,t:"Toda la lengua contra el paladar, labios cerrados y dientes separados."},
     {id:"q2",b:"Chequeo",n:"Soltar la mandíbula",seg:20,t:"Deja caer la mandíbula un milímetro. Si notas tensión, masajea un momento las mejillas."},
     {id:"q3",b:"Chequeo",n:"Recolocar la postura",seg:20,t:"Barbilla atrás, orejas sobre los hombros y hombros abajo. Tres respiraciones lentas por la nariz."}
+  ],
+  rollo:[
+    {id:"k1",b:"Cuello con rollo",n:"Rollo: cabeza a los lados",seg:60,t:"Túmbate boca abajo, apoyado en los antebrazos, con el rollo de pie justo delante de la barbilla. Desliza la cabeza hasta pasar la barbilla por la derecha del rollo y luego por la izquierda. La cara mira siempre al frente."},
+    {id:"k2",b:"Cuello con rollo",n:"Rollo: barbilla dentro y fuera",seg:60,t:"Desde el centro, recoge la barbilla hacia atrás, como haciendo doble mentón, y luego llévala hacia delante hasta pasarla por encima del rollo. Despacio y sin dolor."},
+    {id:"k3",b:"Cuello con rollo",n:"Rollo: oreja al rollo",seg:60,t:"Con la cabeza encima del rollo, gira el cuello y apoya la oreja izquierda en el rollo. Vuelve al centro y apoya la derecha. Sin dejar caer el peso."}
   ]
 };
 var METRICAS = [
@@ -376,6 +383,7 @@ var METRICAS = [
   {id:"postura",n:"Postura erguida",a:"0 encorvado · 10 recto sin esfuerzo"},
   {id:"sueno",n:"Sueño",a:"0 duermo mal · 10 me levanto descansado"}
 ];
+var ROLLO_NOTA = "Tres minutos en el suelo, boca abajo sobre los antebrazos, con un rollo de papel higiénico de pie delante de la barbilla. Son los gestos de la retracción de barbilla y los giros, pero contra la gravedad: trabaja la parte de atrás del cuello, que la rutina de pie no carga. Tres o cuatro días por semana. Recorrido corto y sin dolor; con hernia o artrosis cervical, mareos u hormigueo en un brazo, que te lo vea antes un fisio.";
 var MIN_SEG_DIA = 480;
 var CLAVE_LOCAL = "rutina-cuerpo-v1";
 var DIAS_LETRA = ["L","M","X","J","V","S","D"];
@@ -442,7 +450,7 @@ function perfil(o){
 function frontal(o){
   var d=o.dur||4;
   return '<path class="d-l" d="M 40 198 C 44 170 76 162 86 158 L 86 138 M 114 138 L 114 158 C 124 162 156 170 160 198"/>'+(o.fondo||"")
-    +'<g>'+(o.cabeza?giro(o.cabeza,100,152,d):"")
+    +'<g>'+(o.cabeza?giro(o.cabeza,100,152,d):"")+(o.desliza?mueve(o.desliza,d):"")
     +'<g>'+(o.orejaI?mueve(o.orejaI,d):"")+'<ellipse class="d-f" cx="54" cy="90" rx="7" ry="12"/></g>'
     +'<g>'+(o.orejaD?mueve(o.orejaD,d):"")+'<ellipse class="d-f" cx="146" cy="90" rx="7" ry="12"/></g>'
     +'<ellipse class="d-f" cx="100" cy="88" rx="44" ry="54"/>'
@@ -473,7 +481,12 @@ var W_A=[[80,60,62,86],[62,86,58,56],[120,60,138,86],[138,86,142,56]];
 var W_B=[[80,60,68,42],[68,42,74,12],[120,60,132,42],[132,42,126,12]];
 var W_C=[[80,60,66,94],[66,94,54,68],[120,60,134,94],[134,94,146,68]];
 var PARED='<rect class="d-s" x="34" y="6" width="132" height="188" rx="4"/>';
+function rolloFrente(y){return '<rect class="d-f" x="86" y="'+y+'" width="28" height="'+(197-y)+'"/><ellipse class="d-f" cx="100" cy="'+y+'" rx="14" ry="4.5"/><ellipse class="d-l d-fina" cx="100" cy="'+y+'" rx="4" ry="1.4"/>'}
+var SUELO='<line class="d-s" x1="6" y1="197" x2="194" y2="197"/>';
 var DIBUJOS={
+  k1:function(){return frontal({desliza:"0 0;25 0;25 0;0 0;-25 0;-25 0;0 0",dur:8,encima:rolloFrente(128)+SUELO+flecha(116,20,146,20,8)+flecha(84,20,54,20,8)})},
+  k2:function(){return perfil({lengua:["arriba"],tuck:"0 0;-11 2;-11 2;0 0;15 0;15 0;0 0",dur:7,encima:'<rect class="d-f" x="150" y="143" width="28" height="54" rx="3"/>'+SUELO+flecha(92,14,62,14,7)+flecha(108,14,138,14,7)})},
+  k3:function(){return frontal({rasgos:"0 0;17 0;17 0;0 0;-17 0;-17 0;0 0",desliza:"0 0;0 8;0 8;0 0;0 8;0 8;0 0",dur:8,encima:rolloFrente(147)+SUELO})},
   r1:function(){return '<circle class="d-t" cx="100" cy="100" r="44">'+anim("r","40;78;40",10)+'</circle>'},
   l1:function(){return perfil({lengua:["baja","arriba","arriba","baja"],dur:5})},
   l2:function(){return perfil({lengua:["arriba","arriba","baja","arriba"],dur:1.2,encima:'<g class="d-m" opacity="0">'+anim("opacity","0;0;1;0",1.2)+'<path d="M 160 98 L 171 93 M 162 108 L 174 108 M 160 118 L 171 123"/></g>'})},
@@ -513,7 +526,7 @@ var DIBUJOS={
 DIBUJOS.r2=DIBUJOS.c1=DIBUJOS.f7=DIBUJOS.r1;DIBUJOS.f5=DIBUJOS.m4;DIBUJOS.f8=DIBUJOS.o4;DIBUJOS.q1=DIBUJOS.l1;DIBUJOS.q2=DIBUJOS.f4;DIBUJOS.q3=DIBUJOS.p4;
 var POCO_MOVIMIENTO=false;try{POCO_MOVIMIENTO=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 /* Vídeos cortos de ejemplo (generados con IA en local). Si un ejercicio no tiene, o el vídeo no carga, sale el dibujo. */
-var CLIPS_LISTA="p1,g1,g2,g3,g4,l4,m1,m3,m4,o1,o2,f1,f6,f9,p2,p3,p4";
+var CLIPS_LISTA="p1,g1,g2,g3,g4,l4,m1,m3,m4,o1,o2,f1,f6,f9,p2,p3,p4,k3";
 var CLIP_ALIAS={f5:"m4",f8:"o4",q3:"p1"};
 var CON_CLIP={};CLIPS_LISTA.split(",").forEach(function(x){if(x)CON_CLIP[x]=1});
 var ojoClips=null;
@@ -566,6 +579,9 @@ var CLAVES={
   f4:"Labios juntos, dientes separados y lengua arriba.",
   f6:"Pellizco suave del músculo que va de detrás de la oreja a la clavícula.",
   f9:"Brazos en W; los omóplatos bajan y se juntan.",
+  k1:"La cabeza se desliza a un lado y al otro del rollo, sin girar ni inclinarse; los hombros, quietos.",
+  k2:"Atrás sale doble mentón; delante, la barbilla pasa por encima del rollo. La mirada, siempre al frente.",
+  k3:"Gira y baja hasta que la oreja toque el rollo, apenas apoyada. Un lado y luego el otro.",
   q1:"Toda la lengua contra el paladar.",
   q2:"Dientes separados y mandíbula suelta."
 };
@@ -788,7 +804,7 @@ function pintarHoy(){
   var pl=$("plan");pl.textContent="";
   FASES.forEach(function(f){var fila=el("div","bloque"),ahora=sem>=f.de&&sem<=f.a;fila.appendChild(el("b",null,f.n));
     fila.appendChild(ahora?el("span","pildora bien","Ahora, semana "+sem):el("em",null,sem>f.a?"Hecha":""));fila.appendChild(el("p",null,f.t));pl.appendChild(fila)});
-  $("nota-alarma").textContent="Alarma diaria a las "+estado.ajustes.hora+" en el reloj del móvil."+(esFoco(estado.ajustes.foco)?" Foco del plan: "+FOCO[estado.ajustes.foco].n+".":"")+(num((estado.dias[hid]||{}).minis,0,1e4,0)?" Chequeos y calmas de hoy: "+num(estado.dias[hid].minis,0,1e4,0)+".":"");
+  $("nota-alarma").textContent="Alarma diaria a las "+estado.ajustes.hora+" en el reloj del móvil."+(esFoco(estado.ajustes.foco)?" Foco del plan: "+FOCO[estado.ajustes.foco].n+".":"")+(num((estado.dias[hid]||{}).minis,0,1e4,0)?" Sesiones cortas de hoy: "+num(estado.dias[hid].minis,0,1e4,0)+".":"");
   var cambiar=el("a",null,"Cambiar la hora");cambiar.href="#ajustes";$("nota-alarma").appendChild(document.createTextNode(" "));$("nota-alarma").appendChild(cambiar);
   $("nota-registro").hidden=estado.modo==="cargando"||!!estado.semanas[semanaId(hoy)];
   var nd=$("nota-datos");nd.hidden=!estado.aviso;nd.textContent=estado.aviso;
@@ -864,6 +880,9 @@ function pintarGuia(){
     l.appendChild(el("p","suave pequeno","Entran en semanas posteriores, en la sesión de 15 minutos o al elegir otro foco."));
     resto.forEach(function(p){l.appendChild(tarjeta(p))});
   }
+  l.appendChild(el("h2",null,"Cuello con rollo de papel"));
+  l.appendChild(el("p","suave pequeno",ROLLO_NOTA));
+  MINIS.rollo.forEach(function(p){l.appendChild(tarjeta(p))});
 }
 var testSucio=false;
 function pintarTest(){
@@ -923,6 +942,7 @@ $("form-test").addEventListener("submit",function(ev){
 $("btn-empezar").addEventListener("click",function(){empezar()});
 $("btn-calma").addEventListener("click",function(){empezar(MINIS.calma,true)});
 $("btn-chequeo").addEventListener("click",function(){empezar(MINIS.chequeo,true)});
+$("btn-rollo").addEventListener("click",function(){empezar(MINIS.rollo,true)});
 $("btn-pausa").addEventListener("click",pausar);
 $("btn-saltar").addEventListener("click",function(){if(ses)siguiente()});
 $("btn-atras").addEventListener("click",function(){if(ses)irPaso(Math.max(0,ses.i-1))});
