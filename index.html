@@ -184,6 +184,8 @@ h2{font-size:19px;font-weight:650}
       <button class="btn" id="btn-calma" type="button"><b>Calma rápida</b><span>2 min de exhalación larga</span></button>
       <button class="btn" id="btn-chequeo" type="button"><b>Chequeo</b><span>1 min: lengua, mandíbula y postura</span></button>
       <button class="btn ancho" id="btn-rollo" type="button"><b>Cuello con rollo</b><span>3 min en el suelo, con un rollo de papel higiénico</span></button>
+      <button class="btn" id="btn-fascia" type="button"><b>Fascia en espiral</b><span>3 min de pie: giros y diagonales</span></button>
+      <button class="btn" id="btn-abdomen" type="button"><b>Abdomen de pie</b><span>3 min a ritmo vivo: rodillas, sentadilla y patadas</span></button>
     </div>
     <div class="cifras">
       <div class="cifra racha"><b id="c-racha">0</b><span>días seguidos</span></div>
@@ -375,6 +377,18 @@ var MINIS = {
     {id:"k1",b:"Cuello con rollo",n:"Rollo: cabeza a los lados",seg:60,t:"Túmbate boca abajo, apoyado en los antebrazos, con el rollo de pie justo delante de la barbilla. Desliza la cabeza hasta pasar la barbilla por la derecha del rollo y luego por la izquierda. La cara mira siempre al frente."},
     {id:"k2",b:"Cuello con rollo",n:"Rollo: barbilla dentro y fuera",seg:60,t:"Desde el centro, recoge la barbilla hacia atrás, como haciendo doble mentón, y luego llévala hacia delante hasta pasarla por encima del rollo. Despacio y sin dolor."},
     {id:"k3",b:"Cuello con rollo",n:"Rollo: oreja al rollo",seg:60,t:"Con la cabeza encima del rollo, gira el cuello y apoya la oreja izquierda en el rollo. Vuelve al centro y apoya la derecha. Sin dejar caer el peso."}
+  ],
+  fascia:[
+    {id:"e1",b:"Fascia en espiral",n:"Espiral: giro con brazos sueltos",seg:50,t:"De pie, pies al ancho de las caderas y rodillas sueltas. Gira el tronco a un lado y al otro dejando que los brazos, flojos, se enrollen alrededor del cuerpo. Al girar, levanta el talón contrario y deja que la cabeza acompañe."},
+    {id:"e2",b:"Fascia en espiral",n:"Espiral: del pie a la mano",seg:60,mitad:true,t:"Junta las manos. Bájalas por fuera de la rodilla derecha doblando las piernas y súbelas en diagonal hasta arriba a la izquierda, girando sobre el pie derecho y siguiéndolas con la mirada. Despacio. Cambia de lado cuando suene."},
+    {id:"e3",b:"Fascia en espiral",n:"Espiral: el arquero",seg:40,t:"Piernas abiertas y rodillas sueltas. Estira un brazo hacia un lado y lleva el otro codo hacia el lado contrario, como tensando un arco, girando el pecho y la mirada hacia ese codo. Cambia de lado despacio, sin parar."},
+    {id:"e4",b:"Fascia en espiral",n:"Rebote suave",seg:30,t:"Pies al ancho de las caderas y rodillas sueltas. Rebota suave sobre los talones, sin despegar los pies del suelo, con hombros, brazos y mandíbula flojos. Respira por la nariz."}
+  ],
+  abdomen:[
+    {id:"a1",b:"Abdomen de pie",n:"Rodilla arriba, brazos abajo",seg:45,t:"De pie, con los brazos arriba. Sube una rodilla hacia el pecho mientras bajas los codos a los costados, apretando la barriga. Vuelve arriba y cambia de pierna. A ritmo vivo y sin saltar."},
+    {id:"a2",b:"Abdomen de pie",n:"Sentadilla abrazando",seg:45,t:"Pies algo más abiertos que las caderas y brazos en cruz. Baja a sentadilla mientras cierras los brazos, como dando un abrazo. Sube y vuelve a abrirlos. Las rodillas siguen la línea de los pies."},
+    {id:"a3",b:"Abdomen de pie",n:"Rodilla al codo contrario",seg:45,t:"Manos junto a las orejas y codos abiertos. Sube una rodilla y lleva hacia ella el codo contrario, girando el tronco. Vuelve y cambia de lado. Espalda larga, sin tirar del cuello."},
+    {id:"a4",b:"Abdomen de pie",n:"Patadas laterales",seg:45,t:"Manos delante del pecho. Levanta una pierna estirada hacia el lado, sin inclinar mucho el tronco, y bájala con control. Alterna las piernas. Si pierdes el equilibrio, apóyate en una pared."}
   ]
 };
 var METRICAS = [
@@ -384,6 +398,8 @@ var METRICAS = [
   {id:"sueno",n:"Sueño",a:"0 duermo mal · 10 me levanto descansado"}
 ];
 var ROLLO_NOTA = "Tres minutos en el suelo, boca abajo sobre los antebrazos, con un rollo de papel higiénico de pie delante de la barbilla. Son los gestos de la retracción de barbilla y los giros, pero contra la gravedad: trabaja la parte de atrás del cuello, que la rutina de pie no carga. Tres o cuatro días por semana. Recorrido corto y sin dolor; con hernia o artrosis cervical, mareos u hormigueo en un brazo, que te lo vea antes un fisio.";
+var FASCIA_NOTA = "Tres minutos de pie y sin material. Es movimiento en espiral de todo el cuerpo, del pie a la mano, que la rutina no tenía: lo demás trabaja de cuello para arriba. Qué esperar: más movilidad en la columna y el pecho y menos rigidez, que ayudan a la postura. Que este movimiento «cure» la fascia no está demostrado; lo que tiene algo más de respaldo es el rebote elástico y moverse de forma variada. Dos o tres días por semana, suave y sin peso; con hernia lumbar, vértigo o dolor al girar, recorrido corto.";
+var ABDOMEN_NOTA = "Tres minutos de pie y a ritmo vivo, sin tumbarse ni hacer abdominales. Sube el pulso y trabaja el abdomen, los oblicuos y las piernas. No esperes que queme por sí solo la grasa de la barriga: el efecto sobre una zona concreta, si lo hay, es pequeño; mandan el gasto total y la comida. Si quieres más, repite la sesión hasta tres veces. Sin saltos; con dolor de rodilla o de espalda, más despacio y con menos recorrido.";
 var MIN_SEG_DIA = 480;
 var CLAVE_LOCAL = "rutina-cuerpo-v1";
 var DIAS_LETRA = ["L","M","X","J","V","S","D"];
@@ -483,7 +499,61 @@ var W_C=[[80,60,66,94],[66,94,54,68],[120,60,134,94],[134,94,146,68]];
 var PARED='<rect class="d-s" x="34" y="6" width="132" height="188" rx="4"/>';
 function rolloFrente(y){return '<rect class="d-f" x="86" y="'+y+'" width="28" height="'+(197-y)+'"/><ellipse class="d-f" cx="100" cy="'+y+'" rx="14" ry="4.5"/><ellipse class="d-l d-fina" cx="100" cy="'+y+'" rx="4" ry="1.4"/>'}
 var SUELO='<line class="d-s" x1="6" y1="197" x2="194" y2="197"/>';
+/* Línea y círculo con varias posturas clave (para los ejercicios de cuerpo entero que giran). */
+function claves(tag,cls,attrs,ks,d,extra){
+  var s='<'+tag+' class="'+cls+'"'+(extra||"");
+  attrs.forEach(function(a,i){s+=' '+a+'="'+ks[0][i]+'"'});s+='>';
+  attrs.forEach(function(a,i){if(ks.some(function(q){return q[i]!==ks[0][i]}))s+=anim(a,ks.map(function(q){return q[i]}).join(";"),d)});
+  return s+'</'+tag+'>';
+}
+function trazo(ks,d){return claves("line","d-l",["x1","y1","x2","y2"],ks,d)}
+function bola(cls,r,ks,d){return claves("circle",cls,["cx","cy"],ks,d,' r="'+r+'"')}
+function vaiven(c,l,r){return [c,l,c,r,c]}
+function idaVuelta(a,b){return [a,b,b,a]}
 var DIBUJOS={
+  e1:function(){var d=3.2;return '<path class="d-l" d="M 100 48 L 100 120 M 100 120 L 86 190 M 100 120 L 114 190"/>'+SUELO
+    +trazo(vaiven([80,60,120,60],[90,60,110,60],[90,60,110,60]),d)
+    +trazo(vaiven([80,60,74,110],[90,60,74,102],[90,60,124,98]),d)
+    +trazo(vaiven([120,60,126,110],[110,60,76,98],[110,60,126,102]),d)
+    +'<circle class="d-f" cx="100" cy="34" r="14"/>'+bola("d-p",2.6,vaiven([100,34],[90,34],[110,34]),d)
+    +'<path class="d-m" d="M 72 13 C 84 3 116 3 128 13"/>'+flecha(124,9,131,16)+flecha(76,9,69,16)},
+  e2:function(){var d=5;return '<line class="d-s" x1="56" y1="160" x2="150" y2="8"/>'+SUELO
+    +trazo(idaVuelta([100,138,82,162],[100,122,91,156]),d)+trazo(idaVuelta([82,162,84,190],[91,156,84,190]),d)
+    +trazo(idaVuelta([100,138,118,162],[100,122,109,156]),d)+trazo(idaVuelta([118,162,116,190],[109,156,116,190]),d)
+    +trazo(idaVuelta([100,138,80,92],[100,122,106,54]),d)
+    +trazo(idaVuelta([78,92,62,152],[104,56,146,14]),d)+trazo(idaVuelta([84,96,62,152],[110,60,146,14]),d)
+    +bola("d-f",13,idaVuelta([72,78],[106,40]),d)+bola("d-mf",5,idaVuelta([62,152],[146,14]),d)},
+  e3:function(){var d=6;function k(a,b){return [a,a,b,b,a]}
+    function tira(op,x1,x2){return '<g>'+anim("opacity",op,d)+flecha(x1,88,x2,88)+'</g>'}
+    return '<path class="d-l" d="M 100 48 L 100 120 M 100 120 L 70 190 M 100 120 L 130 190 M 80 60 L 120 60"/>'+SUELO
+    +trazo(k([80,60,56,60],[80,60,56,66]),d)+trazo(k([56,60,30,60],[56,66,80,76]),d)
+    +trazo(k([120,60,144,66],[120,60,144,60]),d)+trazo(k([144,66,120,76],[144,60,170,60]),d)
+    +'<circle class="d-f" cx="100" cy="34" r="14"/>'+bola("d-p",2.6,k([108,34],[92,34]),d)
+    +tira("1;1;0;0;1",148,172)+tira("0;0;1;1;0",52,28)},
+  a1:function(){var d=2.4,T='<path class="d-l" d="M 100 48 L 100 120 M 80 60 L 120 60"/><circle class="d-f" cx="100" cy="34" r="14"/>';
+    return T+SUELO
+    +trazo(vaiven([80,60,74,34],[80,60,62,84],[80,60,62,84]),d)+trazo(vaiven([74,34,96,12],[62,84,84,76],[62,84,84,76]),d)
+    +trazo(vaiven([120,60,126,34],[120,60,138,84],[120,60,138,84]),d)+trazo(vaiven([126,34,104,12],[138,84,116,76],[138,84,116,76]),d)
+    +trazo(vaiven([100,120,93,155],[100,120,88,104],[100,120,93,155]),d)+trazo(vaiven([93,155,86,190],[88,104,88,140],[93,155,86,190]),d)
+    +trazo(vaiven([100,120,107,155],[100,120,107,155],[100,120,112,104]),d)+trazo(vaiven([107,155,114,190],[107,155,114,190],[112,104,112,140]),d)},
+  a2:function(){var d=3.2;return SUELO
+    +trazo(idaVuelta([100,120,90,155],[100,142,74,158]),d)+trazo(idaVuelta([90,155,78,190],[74,158,78,190]),d)
+    +trazo(idaVuelta([100,120,110,155],[100,142,126,158]),d)+trazo(idaVuelta([110,155,122,190],[126,158,122,190]),d)
+    +'<g>'+mueve("0 0;0 22;0 22;0 0",d)+'<path class="d-l" d="M 100 48 L 100 120 M 80 60 L 120 60"/>'
+    +trazo(idaVuelta([80,60,46,58],[80,60,70,86]),d)+trazo(idaVuelta([46,58,14,56],[70,86,114,76]),d)
+    +trazo(idaVuelta([120,60,154,58],[120,60,130,86]),d)+trazo(idaVuelta([154,58,186,56],[130,86,86,80]),d)
+    +'<circle class="d-f" cx="100" cy="34" r="14"/></g>'},
+  a3:function(){var d=2.8;function toque(x,op){return '<circle class="d-mf" r="4.5" cx="'+x+'" cy="100" opacity="0">'+anim("opacity",op,d)+'</circle>'}
+    return '<path class="d-l" d="M 100 48 L 100 120 M 80 60 L 120 60"/><circle class="d-f" cx="100" cy="34" r="14"/>'+SUELO
+    +trazo(vaiven([80,60,58,52],[80,60,58,52],[80,60,84,96]),d)+trazo(vaiven([58,52,84,36],[58,52,84,36],[84,96,86,44]),d)
+    +trazo(vaiven([120,60,142,52],[120,60,116,96],[120,60,142,52]),d)+trazo(vaiven([142,52,116,36],[116,96,114,44],[142,52,116,36]),d)
+    +trazo(vaiven([100,120,93,155],[100,120,114,104],[100,120,93,155]),d)+trazo(vaiven([93,155,86,190],[114,104,102,140],[93,155,86,190]),d)
+    +trazo(vaiven([100,120,107,155],[100,120,107,155],[100,120,86,104]),d)+trazo(vaiven([107,155,114,190],[107,155,114,190],[86,104,98,140]),d)
+    +toque(115,"0;1;0;0;0")+toque(85,"0;0;0;1;0")},
+  a4:function(){var d=3;return '<path class="d-l" d="M 100 48 L 100 120 M 80 60 L 120 60 M 80 60 L 72 86 L 88 66 M 120 60 L 128 86 L 112 66"/><circle class="d-f" cx="100" cy="34" r="14"/>'+SUELO
+    +trazo(vaiven([100,120,93,155],[100,120,68,132],[100,120,93,155]),d)+trazo(vaiven([93,155,86,190],[68,132,36,142],[93,155,86,190]),d)
+    +trazo(vaiven([100,120,107,155],[100,120,107,155],[100,120,132,132]),d)+trazo(vaiven([107,155,114,190],[107,155,114,190],[132,132,164,142]),d)},
+  e4:function(){return '<g>'+mueve("0 0;0 -5;0 0",0.7)+figura({a:[[80,60,74,110],[120,60,126,110]]})+'</g>'+SUELO},
   k1:function(){return frontal({desliza:"0 0;25 0;25 0;0 0;-25 0;-25 0;0 0",dur:8,encima:rolloFrente(128)+SUELO+flecha(116,20,146,20,8)+flecha(84,20,54,20,8)})},
   k2:function(){return perfil({lengua:["arriba"],tuck:"0 0;-11 2;-11 2;0 0;15 0;15 0;0 0",dur:7,encima:'<rect class="d-f" x="150" y="143" width="28" height="54" rx="3"/>'+SUELO+flecha(92,14,62,14,7)+flecha(108,14,138,14,7)})},
   k3:function(){return frontal({rasgos:"0 0;17 0;17 0;0 0;-17 0;-17 0;0 0",desliza:"0 0;0 8;0 8;0 0;0 8;0 8;0 0",dur:8,encima:rolloFrente(147)+SUELO})},
@@ -526,7 +596,7 @@ var DIBUJOS={
 DIBUJOS.r2=DIBUJOS.c1=DIBUJOS.f7=DIBUJOS.r1;DIBUJOS.f5=DIBUJOS.m4;DIBUJOS.f8=DIBUJOS.o4;DIBUJOS.q1=DIBUJOS.l1;DIBUJOS.q2=DIBUJOS.f4;DIBUJOS.q3=DIBUJOS.p4;
 var POCO_MOVIMIENTO=false;try{POCO_MOVIMIENTO=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 /* Vídeos cortos de ejemplo (generados con IA en local). Si un ejercicio no tiene, o el vídeo no carga, sale el dibujo. */
-var CLIPS_LISTA="p1,g1,g2,g3,g4,l4,m1,m3,m4,o1,o2,f1,f6,f9,p2,p3,p4,k3";
+var CLIPS_LISTA="p1,g1,g2,g3,g4,l4,m1,m3,m4,o1,o2,f1,f6,f9,p2,p3,p4,k3,e1,e2,e3,a2,a4";
 var CLIP_ALIAS={f5:"m4",f8:"o4",q3:"p1"};
 var CON_CLIP={};CLIPS_LISTA.split(",").forEach(function(x){if(x)CON_CLIP[x]=1});
 var ojoClips=null;
@@ -582,6 +652,14 @@ var CLAVES={
   k1:"La cabeza se desliza a un lado y al otro del rollo, sin girar ni inclinarse; los hombros, quietos.",
   k2:"Atrás sale doble mentón; delante, la barbilla pasa por encima del rollo. La mirada, siempre al frente.",
   k3:"Gira y baja hasta que la oreja toque el rollo, apenas apoyada. Un lado y luego el otro.",
+  e1:"El giro nace en los pies y la cadera, no en los hombros; los brazos van flojos, como cuerdas.",
+  e2:"Una sola línea en diagonal: de la rodilla de un lado a lo alto del otro. El pie de atrás gira y la mirada sigue a las manos.",
+  e3:"El pecho gira hacia el codo que tira; la cadera sigue mirando al frente.",
+  e4:"Rebote pequeño y elástico; los talones tocan el suelo sin golpe.",
+  a1:"Rodilla y codos se encuentran a la altura de la barriga; el tronco no se echa atrás.",
+  a2:"Al bajar, abrazo; al subir, brazos en cruz. Los talones no se despegan del suelo.",
+  a3:"Gira el tronco: el codo va a la rodilla contraria; la cabeza no tira hacia abajo.",
+  a4:"La pierna sube de lado y estirada; el tronco se queda casi recto.",
   q1:"Toda la lengua contra el paladar.",
   q2:"Dientes separados y mandíbula suelta."
 };
@@ -883,6 +961,12 @@ function pintarGuia(){
   l.appendChild(el("h2",null,"Cuello con rollo de papel"));
   l.appendChild(el("p","suave pequeno",ROLLO_NOTA));
   MINIS.rollo.forEach(function(p){l.appendChild(tarjeta(p))});
+  l.appendChild(el("h2",null,"Fascia en espiral"));
+  l.appendChild(el("p","suave pequeno",FASCIA_NOTA));
+  MINIS.fascia.forEach(function(p){l.appendChild(tarjeta(p))});
+  l.appendChild(el("h2",null,"Abdomen de pie"));
+  l.appendChild(el("p","suave pequeno",ABDOMEN_NOTA));
+  MINIS.abdomen.forEach(function(p){l.appendChild(tarjeta(p))});
 }
 var testSucio=false;
 function pintarTest(){
@@ -943,6 +1027,8 @@ $("btn-empezar").addEventListener("click",function(){empezar()});
 $("btn-calma").addEventListener("click",function(){empezar(MINIS.calma,true)});
 $("btn-chequeo").addEventListener("click",function(){empezar(MINIS.chequeo,true)});
 $("btn-rollo").addEventListener("click",function(){empezar(MINIS.rollo,true)});
+$("btn-fascia").addEventListener("click",function(){empezar(MINIS.fascia,true)});
+$("btn-abdomen").addEventListener("click",function(){empezar(MINIS.abdomen,true)});
 $("btn-pausa").addEventListener("click",pausar);
 $("btn-saltar").addEventListener("click",function(){if(ses)siguiente()});
 $("btn-atras").addEventListener("click",function(){if(ses)irPaso(Math.max(0,ses.i-1))});
